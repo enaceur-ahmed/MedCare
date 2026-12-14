@@ -1,0 +1,211 @@
+{
+  "split": "validation",
+  "created_at": "2026-12-05T21:52:49.769853+00:00",
+  "n": 787,
+  "primary_split": true,
+  "comparison_policy": "Validation is used for development and model comparison. Test is descriptive and previously observed.",
+  "models": {
+    "A-FUSION": {
+      "accuracy": 0.7153748411689962,
+      "macro_f1": 0.60010460236041,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.7153748411689962,
+          "ci95_low": 0.6823379923761118,
+          "ci95_high": 0.747141041931385,
+          "bootstrap_std": 0.0163023255719673
+        },
+        "macro_f1": {
+          "point": 0.60010460236041,
+          "ci95_low": 0.541268774051376,
+          "ci95_high": 0.6505558360312363,
+          "bootstrap_std": 0.027777716906658582
+        }
+      }
+    },
+    "A-TAB-NN": {
+      "accuracy": 0.6797966963151207,
+      "macro_f1": 0.5906576710832369,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.6797966963151207,
+          "ci95_low": 0.6467598475222364,
+          "ci95_high": 0.7115628970775095,
+          "bootstrap_std": 0.016600473616163142
+        },
+        "macro_f1": {
+          "point": 0.5906576710832369,
+          "ci95_low": 0.5382503220098188,
+          "ci95_high": 0.6359021021128498,
+          "bootstrap_std": 0.02496874972602615
+        }
+      }
+    },
+    "A-TAB-RF": {
+      "accuracy": 0.7115628970775095,
+      "macro_f1": 0.5764312437151998,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.7115628970775095,
+          "ci95_low": 0.6797966963151207,
+          "ci95_high": 0.7433290978398983,
+          "bootstrap_std": 0.01588417221582019
+        },
+        "macro_f1": {
+          "point": 0.5764312437151998,
+          "ci95_low": 0.5213497039896628,
+          "ci95_high": 0.6239910414905835,
+          "bootstrap_std": 0.02637293894402884
+        }
+      }
+    },
+    "A-IMG": {
+      "accuracy": 0.5946632782719187,
+      "macro_f1": 0.5047303492433903,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.5946632782719187,
+          "ci95_low": 0.5603557814485387,
+          "ci95_high": 0.6289707750952986,
+          "bootstrap_std": 0.01756428863073194
+        },
+        "macro_f1": {
+          "point": 0.5047303492433903,
+          "ci95_low": 0.4480630817301643,
+          "ci95_high": 0.5581810901025325,
+          "bootstrap_std": 0.02781607062864344
+        }
+      }
+    }
+  },
+  "pairwise": [
+    {
+      "model_a": "A-FUSION",
+      "model_b": "A-IMG",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 117,
+        "c_a_wrong_b_correct": 22,
+        "discordant_pairs": 139,
+        "exact_two_sided_p": 7.580954667483134e-17,
+        "method": "exact binomial McNemar, p=0.5",
+        "holm_adjusted_p": 2.27428640024494e-16
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": 0.12071156289707752,
+          "ci95_low": 0.0914866581956798,
+          "ci95_high": 0.14866581956797964,
+          "bootstrap_std": 0.014479448137512087,
+          "probability_delta_gt_0": 1.0
+        },
+        "macro_f1_delta": {
+          "point": 0.09537425311701964,
+          "ci95_low": 0.051900832305036886,
+          "ci95_high": 0.1431786650655045,
+          "bootstrap_std": 0.02352022522135456,
+          "probability_delta_gt_0": 1.0
+        }
+      }
+    },
+    {
+      "model_a": "A-FUSION",
+      "model_b": "A-TAB-NN",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 121,
+        "c_a_wrong_b_correct": 93,
+        "discordant_pairs": 214,
+        "exact_two_sided_p": 0.06468655770375997,
+        "method": "exact binomial McNemar, p=0.5",
+        "holm_adjusted_p": 0.12937311540751995
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": 0.03557814485387545,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0711562897077509,
+          "bootstrap_std": 0.018573407558327114,
+          "probability_delta_gt_0": 0.969
+        },
+        "macro_f1_delta": {
+          "point": 0.00944693127717311,
+          "ci95_low": -0.057157016468264606,
+          "ci95_high": 0.07283792731987478,
+          "bootstrap_std": 0.03313012892440669,
+          "probability_delta_gt_0": 0.609
+        }
+      }
+    },
+    {
+      "model_a": "A-FUSION",
+      "model_b": "A-TAB-RF",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 98,
+        "c_a_wrong_b_correct": 95,
+        "discordant_pairs": 193,
+        "exact_two_sided_p": 0.8855779994131154,
+        "method": "exact binomial McNemar, p=0.5",
+        "holm_adjusted_p": 0.8855779994131154
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": 0.003811944091486663,
+          "ci95_low": -0.031766200762388785,
+          "ci95_high": 0.03684879288437104,
+          "bootstrap_std": 0.017660610170478284,
+          "probability_delta_gt_0": 0.5688
+        },
+        "macro_f1_delta": {
+          "point": 0.02367335864521014,
+          "ci95_low": -0.03673140581602216,
+          "ci95_high": 0.08283025989533419,
+          "bootstrap_std": 0.030366463917919657,
+          "probability_delta_gt_0": 0.7824
+        }
+      }
+    },
+    {
+      "model_a": "A-TAB-NN",
+      "model_b": "A-TAB-RF",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 37,
+        "c_a_wrong_b_correct": 62,
+        "discordant_pairs": 99,
+        "exact_two_sided_p": 0.015432364507309008,
+        "method": "exact binomial McNemar, p=0.5"
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": -0.031766200762388785,
+          "ci95_low": -0.057179161372299836,
+          "ci95_high": -0.007623888182973215,
+          "bootstrap_std": 0.012797550359673027,
+          "probability_delta_gt_0": 0.0034
+        },
+        "macro_f1_delta": {
+          "point": 0.014226427368037031,
+          "ci95_low": -0.035273118726913584,
+          "ci95_high": 0.06620825300450975,
+          "bootstrap_std": 0.02609986126464023,
+          "probability_delta_gt_0": 0.6998
+        }
+      }
+    }
+  ],
+  "holm_family": "three A-FUSION comparisons"
+}

@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-06T21:07:18.312752+00:00",
+  "scope": [
+    "P0-RF seed 42",
+    "P0-MLP seed 42"
+  ],
+  "model_fits": 2,
+  "test_transformed_or_evaluated": false,
+  "other_strategies_built": false,
+  "pre_execution_checks": [
+    {
+      "check": "output dir phase3_p0_v2_verification absent or empty",
+      "passed": true
+    },
+    {
+      "check": "split_manifest.json SHA256 matches frozen value",
+      "passed": true
+    },
+    {
+      "check": "metadata.csv SHA256 matches frozen value",
+      "passed": true
+    },
+    {
+      "check": "train/validation sizes are 758/787",
+      "passed": true
+    },
+    {
+      "check": "train/validation membership equals recomputed src.data.patient_level_split",
+      "passed": true
+    },
+    {
+      "check": "no test index in train/validation",
+      "passed": true
+    },
+    {
+      "check": "cell is P0 / full population",
+      "passed": true
+    },
+    {
+      "check": "v2 P0 train matrix == original tabular_matrix (exact)",
+      "passed": true
+    },
+    {
+      "check": "v2 P0 validation matrix == original tabular_matrix (exact)",
+      "passed": true
+    },
+    {
+      "check": "v2 P0 feature order == original tabular_matrix order",
+      "passed": true
+    },
+    {
+      "check": "ordered 33-feature schema == gate sidecar",
+      "passed": true
+    },
+    {
+      "check": "feature count is 33",
+      "passed": true
+    },
+    {
+      "check": "feature-order hash == gate hash 75930fb6...",
+      "passed": true
+    },
+    {
+      "check": "cell indices == frozen train/validation",
+      "passed": true
+    },
+    {
+      "check": "matrix shapes 758x33 / 787x33",
+      "passed": true
+    }
+  ],
+  "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "environment": {
+    "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "sklearn": "1.8.0",
+    "torch": "2.9.1+cpu",
+    "torch_num_threads": 4,
+    "cuda_available": false
+  }
+}

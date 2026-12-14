@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-05T22:02:35.429737+00:00",
+  "manifest": "experiments\\architecture_a\\manifests\\split_manifest.json",
+  "sizes": {
+    "expected": {
+      "train": 758,
+      "validation": 787,
+      "test": 753
+    },
+    "actual": {
+      "train": 758,
+      "validation": 787,
+      "test": 753
+    }
+  },
+  "sizes_ok": true,
+  "indices_ok": true,
+  "patients_ok": true,
+  "metadata_hash_ok": true,
+  "patient_overlap": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "zero_patient_overlap": true,
+  "ok": true
+}

@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-05T22:00:07.506341+00:00",
+  "http_status": 200,
+  "health": "ok",
+  "page_title": "Architecture A | PAD-UFES-20",
+  "console_errors": 0,
+  "screenshot": "experiments/architecture_a/results/app_screenshot.png",
+  "app_path": "experiments/architecture_a/app_arch_a.py",
+  "server_port": 8522,
+  "note": "Live Streamlit page loaded successfully. Inference parity was verified separately by direct app-vs-evaluation comparison."
+}

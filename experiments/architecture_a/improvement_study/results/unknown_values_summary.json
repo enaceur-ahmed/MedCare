@@ -1,0 +1,75 @@
+{
+  "cells_with_unknown_token": 1001,
+  "columns_with_unknown_token": [
+    "background_father",
+    "background_mother",
+    "itch",
+    "grew",
+    "hurt",
+    "changed",
+    "bleed",
+    "elevation"
+  ],
+  "rows_with_any_unknown_token": 484,
+  "patients_with_any_unknown_token": 364,
+  "by_column": {
+    "background_father": 95,
+    "background_mother": 84,
+    "itch": 6,
+    "grew": 402,
+    "hurt": 10,
+    "changed": 396,
+    "bleed": 6,
+    "elevation": 2
+  },
+  "by_class": {
+    "ACK": {
+      "background_father": 19,
+      "background_mother": 12,
+      "itch": 2,
+      "grew": 6,
+      "hurt": 1,
+      "changed": 2
+    },
+    "BCC": {
+      "background_father": 42,
+      "background_mother": 39,
+      "grew": 266,
+      "hurt": 3,
+      "changed": 266,
+      "bleed": 5
+    },
+    "MEL": {
+      "background_father": 5,
+      "background_mother": 5,
+      "grew": 11,
+      "changed": 9,
+      "elevation": 1
+    },
+    "NEV": {
+      "background_father": 11,
+      "background_mother": 11,
+      "itch": 1,
+      "grew": 36,
+      "hurt": 5,
+      "changed": 36,
+      "bleed": 1,
+      "elevation": 1
+    },
+    "SCC": {
+      "background_father": 13,
+      "background_mother": 12,
+      "itch": 3,
+      "grew": 75,
+      "hurt": 1,
+      "changed": 75
+    },
+    "SEK": {
+      "background_father": 5,
+      "background_mother": 5,
+      "grew": 8,
+      "changed": 8
+    }
+  },
+  "note": "Literal UNK is semantically unknown but is not blank/NaN. Current src/data.py _to_bool maps UNK to None and then imputes it; raw missingness therefore understates effective missingness."
+}

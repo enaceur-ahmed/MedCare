@@ -1,0 +1,102 @@
+{
+  "phase": "4",
+  "status": "DESIGN_ONLY",
+  "generated_at": "2026-12-06T21:34:02.331145+00:00",
+  "training_class_counts_source": "split_manifest.json class_counts['train'] (train split only)",
+  "training_class_counts": {
+    "ACK": 239,
+    "BCC": 277,
+    "MEL": 16,
+    "NEV": 81,
+    "SEK": 75,
+    "SCC": 70
+  },
+  "class_weights": {
+    "inverse": {
+      "ACK": 0.5285913528591353,
+      "BCC": 0.4560770156438027,
+      "MEL": 7.895833333333333,
+      "NEV": 1.559670781893004,
+      "SEK": 1.6844444444444446,
+      "SCC": 1.8047619047619046
+    },
+    "sqrt_inverse": {
+      "ACK": 0.7891695627551837,
+      "BCC": 0.7330429016760095,
+      "MEL": 3.0500663426005046,
+      "NEV": 1.3555850411557797,
+      "SEK": 1.4087652991572948,
+      "SCC": 1.4582106212176165
+    },
+    "effective_number_beta_0.99": {
+      "ACK": 0.7636439443439264,
+      "BCC": 0.7402516170932288,
+      "MEL": 4.675493564766391,
+      "NEV": 1.246980372509953,
+      "SEK": 1.311844939882311,
+      "SCC": 1.3748245952319322
+    },
+    "normalisation": "sum_c n_c*w_c / N = 1 (mean weight per training sample = 1)"
+  },
+  "protected_inputs_sha256": {
+    "metadata.csv": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "experiments/architecture_a/manifests/split_manifest.json": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+    "models/image_branch.pt": "28bac8dae2b85a5821c81fbf987bf95245efba85297950fd26a011e2c7f24aed",
+    "models/tabular_encoder.pt": "3317a43c24f635ee0844692d07617b8513a20b6ed92c9279601701c46071f18c",
+    "models/tabular_rf.pkl": "1fb939344963ec047b9fd68651266ac5e644fcb4c9b2e8bdd07a8e98c3b2ec0b",
+    "models/fusion_image_tabular.pt": "54362854bc2a00f5e30a4c8c113a954a749c2a78135c2a82becec5ad06a79116",
+    "experiments/architecture_a/artifacts/preprocessor.pkl": "e05dc6eff4668f9518826be89a2982a83921818ab855ef2d3574a6b0405be710",
+    "src/config.py": "fd8870aca510f3a7a25b7ac7c0fb55a584ad6848c6bcbf16455d671fb515930d",
+    "src/data.py": "28ae1a363f0454aa7c71aa4c7acfec2f1a3683606db67326fe85679cc35a9803",
+    "src/models.py": "b088a904e7aecdae925ab1c0b1e6744c7fa3d2382bceae4b11c297ba69768de3",
+    "src/train.py": "1d3af51a1d10973e514e35b47a385b4e5aff22f51022b7b5319e38ef64a72b0d",
+    "experiments/architecture_a/app_arch_a.py": "bff275c8eefe4261b4aae2c97164c894ca14f7b85a38ca8e8fe25356e4d09364",
+    "streamlit_app.py": "1a795adff540f33dd37bfb44c399b5aad2d6768846be3b07d91a84378990da4b",
+    "experiments/architecture_a/improvement_study/src/phase3_preprocessing.py": "a1c626f8689bbc9d1b712870cb6c189267c5081c153c30808594f82f6d378d94",
+    "experiments/architecture_a/improvement_study/src/phase3_primary_matrix.py": "d474c0a5983b250a558689717ad87d26872bb07dfd09553a16d4b692e17dddb1",
+    "experiments/architecture_a/improvement_study/results/phase3/gate_p0_preprocessing_sidecar.json": "42fad52c1d9b2f450ca689fe7664ca72defd244e54f3cec9ded22eed7dded373",
+    "experiments/architecture_a/improvement_study/results/phase3_primary_corrected/primary_corrected_summary.json": "fbf5bb12138bb93a5ca3a854c5ef4341a50ddf6088cb4f5a779e6169d7064583"
+  },
+  "protected_paths_never_written": [
+    "metadata.csv",
+    "images/",
+    "models/",
+    "src/",
+    "results/",
+    "experiments/architecture_a/manifests/",
+    "experiments/architecture_a/artifacts/",
+    "experiments/architecture_a/results/",
+    "streamlit_app.py",
+    "experiments/architecture_a/app_arch_a.py",
+    "experiments/architecture_a/improvement_study/results/phase3/",
+    "experiments/architecture_a/improvement_study/results/phase3_p0_v2_verification/",
+    "experiments/architecture_a/improvement_study/results/phase3_primary_corrected/"
+  ],
+  "output_roots": {
+    "results": "experiments/architecture_a/improvement_study/results/phase4",
+    "checkpoints": "experiments/architecture_a/improvement_study/checkpoints/phase4"
+  },
+  "forbidden_features": [
+    "patient_id",
+    "lesion_id",
+    "img_id",
+    "diagnostic",
+    "biopsed",
+    "background_father",
+    "background_mother"
+  ],
+  "forbidden_methods_phase4": [
+    "SMOTE",
+    "SMOTENC",
+    "ADASYN",
+    "test-set evaluation",
+    "test-label usage",
+    "hyperparameter search beyond the listed grid",
+    "fusion training"
+  ],
+  "dependency_notes": {
+    "imbalanced-learn": "NOT installed in the current environment (verified 2026-12-06). Install requires approval; numpy-equivalent fallback in phase4_design_lib.random_oversample_indices."
+  },
+  "integrity_procedure": "src/integrity_snapshot.py before and after every execution batch; diff must show only additions under output_roots.",
+  "test_split_policy": "Never transformed, predicted or evaluated. It was observed in earlier development and is not an untouched holdout."
+}

@@ -1,0 +1,157 @@
+{
+  "generated_at": "2026-12-06T21:13:25.462950+00:00",
+  "checks": [
+    {
+      "check": "split_manifest.json SHA256 matches frozen value",
+      "passed": true
+    },
+    {
+      "check": "manifest train/validation == recomputed patient_level_split",
+      "passed": true
+    },
+    {
+      "check": "exactly the five authorised cells, in order",
+      "passed": true
+    },
+    {
+      "check": "P0 matrices == original tabular_matrix (exact)",
+      "passed": true
+    },
+    {
+      "check": "P0 feature order == original tabular_matrix",
+      "passed": true
+    },
+    {
+      "check": "P0 schema hash == gate hash 75930fb6...",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P0 uses strategy P0",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P0 schema == expected_schema(P0)",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P0 width == 33",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P0 train/val same ordered schema width",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P0 contains no test index",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P0 indices are subsets of frozen train/validation",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P1 uses strategy P1",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P1 schema == expected_schema(P1)",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P1 width == 34",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P1 train/val same ordered schema width",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P1 contains no test index",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P1 indices are subsets of frozen train/validation",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P2 uses strategy P2",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P2 schema == expected_schema(P2)",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P2 width == 45",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P2 train/val same ordered schema width",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P2 contains no test index",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P2 indices are subsets of frozen train/validation",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P3 uses strategy P3",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P3 schema == expected_schema(P3)",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P3 width == 40",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P3 train/val same ordered schema width",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P3 contains no test index",
+      "passed": true
+    },
+    {
+      "check": "P3-FULL-P3 indices are subsets of frozen train/validation",
+      "passed": true
+    },
+    {
+      "check": "P3-CC-P4 uses strategy P4",
+      "passed": true
+    },
+    {
+      "check": "P3-CC-P4 schema == expected_schema(P4)",
+      "passed": true
+    },
+    {
+      "check": "P3-CC-P4 width == 33",
+      "passed": true
+    },
+    {
+      "check": "P3-CC-P4 train/val same ordered schema width",
+      "passed": true
+    },
+    {
+      "check": "P3-CC-P4 contains no test index",
+      "passed": true
+    },
+    {
+      "check": "P3-CC-P4 indices are subsets of frozen train/validation",
+      "passed": true
+    },
+    {
+      "check": "planned fits == 30 (5 cells x 2 models x 3 seeds)",
+      "passed": true
+    },
+    {
+      "check": "output dir phase3_primary_corrected absent or empty",
+      "passed": true
+    }
+  ]
+}

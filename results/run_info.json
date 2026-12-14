@@ -1,0 +1,13 @@
+{
+  "run_start": "2026-12-05T21:09:20",
+  "metrics_written": "2026-12-05T21:31:13",
+  "total_wall_seconds": 1313.1,
+  "device": "cpu",
+  "cuda_available": false,
+  "python": "3.14.2",
+  "torch": "2.9.1+cpu",
+  "sklearn": "1.8.0",
+  "pandas": "3.0.2",
+  "numpy": "2.5.4",
+  "note": "run info captured from the actual training process start time and artifact timestamps"
+}

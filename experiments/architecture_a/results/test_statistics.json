@@ -1,0 +1,211 @@
+{
+  "split": "test",
+  "created_at": "2026-12-05T21:57:05.040937+00:00",
+  "n": 753,
+  "primary_split": false,
+  "comparison_policy": "The project test split and the existing test_metrics.json were produced before this Architecture A work. Therefore the test split is not a fresh, never-before-observed holdout for this evaluation. No hyperparameter or model decision was selected using test results in this phase. The test results are reported descriptively as a replication check, not as independent evidence of superiority. Validation results are the primary basis for model comparison.",
+  "models": {
+    "A-FUSION": {
+      "accuracy": 0.6865869853917662,
+      "macro_f1": 0.5683263503142021,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.6865869853917662,
+          "ci95_low": 0.6533864541832669,
+          "ci95_high": 0.7197875166002656,
+          "bootstrap_std": 0.016948023527463083
+        },
+        "macro_f1": {
+          "point": 0.5683263503142021,
+          "ci95_low": 0.5155608008836665,
+          "ci95_high": 0.6153252895648047,
+          "bootstrap_std": 0.025412514011211227
+        }
+      }
+    },
+    "A-TAB-NN": {
+      "accuracy": 0.6613545816733067,
+      "macro_f1": 0.5590103966114748,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.6613545816733067,
+          "ci95_low": 0.6281540504648074,
+          "ci95_high": 0.6958831341301461,
+          "bootstrap_std": 0.017329252582990003
+        },
+        "macro_f1": {
+          "point": 0.5590103966114748,
+          "ci95_low": 0.5065925547325398,
+          "ci95_high": 0.6060216848968896,
+          "bootstrap_std": 0.025294166947662605
+        }
+      }
+    },
+    "A-TAB-RF": {
+      "accuracy": 0.6679946879150066,
+      "macro_f1": 0.4930093209963653,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.6679946879150066,
+          "ci95_low": 0.6361221779548473,
+          "ci95_high": 0.701228419654714,
+          "bootstrap_std": 0.017195319767555433
+        },
+        "macro_f1": {
+          "point": 0.4930093209963653,
+          "ci95_low": 0.44688269078406173,
+          "ci95_high": 0.5393097160890349,
+          "bootstrap_std": 0.02354445531708767
+        }
+      }
+    },
+    "A-IMG": {
+      "accuracy": 0.5564409030544488,
+      "macro_f1": 0.49629653468639284,
+      "bootstrap": {
+        "rounds": 5000,
+        "seed": 20261205,
+        "accuracy": {
+          "point": 0.5564409030544488,
+          "ci95_low": 0.5205843293492696,
+          "ci95_high": 0.5909694555112882,
+          "bootstrap_std": 0.01790255946091343
+        },
+        "macro_f1": {
+          "point": 0.49629653468639284,
+          "ci95_low": 0.4397648609270959,
+          "ci95_high": 0.5454043421965763,
+          "bootstrap_std": 0.02667744716798798
+        }
+      }
+    }
+  },
+  "pairwise": [
+    {
+      "model_a": "A-FUSION",
+      "model_b": "A-IMG",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 118,
+        "c_a_wrong_b_correct": 20,
+        "discordant_pairs": 138,
+        "exact_two_sided_p": 4.17815278593849e-18,
+        "method": "exact binomial McNemar, p=0.5",
+        "holm_adjusted_p": 1.253445835781547e-17
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": 0.1301460823373174,
+          "ci95_low": 0.1008964143426294,
+          "ci95_high": 0.15803452855245692,
+          "bootstrap_std": 0.014946648792598308,
+          "probability_delta_gt_0": 1.0
+        },
+        "macro_f1_delta": {
+          "point": 0.07202981562780925,
+          "ci95_low": 0.04041498105921102,
+          "ci95_high": 0.10640445023362569,
+          "bootstrap_std": 0.017062725133374732,
+          "probability_delta_gt_0": 1.0
+        }
+      }
+    },
+    {
+      "model_a": "A-FUSION",
+      "model_b": "A-TAB-NN",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 109,
+        "c_a_wrong_b_correct": 90,
+        "discordant_pairs": 199,
+        "exact_two_sided_p": 0.2018426032987926,
+        "method": "exact binomial McNemar, p=0.5",
+        "holm_adjusted_p": 0.4036852065975852
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": 0.025232403718459473,
+          "ci95_low": -0.01195219123505975,
+          "ci95_high": 0.05976095617529886,
+          "bootstrap_std": 0.018584686047319082,
+          "probability_delta_gt_0": 0.9076
+        },
+        "macro_f1_delta": {
+          "point": 0.009315953702727309,
+          "ci95_low": -0.047057575705712514,
+          "ci95_high": 0.06731812253985256,
+          "bootstrap_std": 0.02906698085350543,
+          "probability_delta_gt_0": 0.6342
+        }
+      }
+    },
+    {
+      "model_a": "A-FUSION",
+      "model_b": "A-TAB-RF",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 100,
+        "c_a_wrong_b_correct": 86,
+        "discordant_pairs": 186,
+        "exact_two_sided_p": 0.34050691922918497,
+        "method": "exact binomial McNemar, p=0.5",
+        "holm_adjusted_p": 0.4036852065975852
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": 0.01859229747675961,
+          "ci95_low": -0.01726427622841964,
+          "ci95_high": 0.054448871181938974,
+          "bootstrap_std": 0.018119440572955885,
+          "probability_delta_gt_0": 0.8414
+        },
+        "macro_f1_delta": {
+          "point": 0.07531702931783679,
+          "ci95_low": 0.01028157671785693,
+          "ci95_high": 0.1369589154008288,
+          "bootstrap_std": 0.032713096902286104,
+          "probability_delta_gt_0": 0.9882
+        }
+      }
+    },
+    {
+      "model_a": "A-TAB-NN",
+      "model_b": "A-TAB-RF",
+      "mcnemar": {
+        "b_a_correct_b_wrong": 65,
+        "c_a_wrong_b_correct": 70,
+        "discordant_pairs": 135,
+        "exact_two_sided_p": 0.7307894394358098,
+        "method": "exact binomial McNemar, p=0.5"
+      },
+      "paired_bootstrap": {
+        "rounds": 5000,
+        "seed": 20261206,
+        "accuracy_delta": {
+          "point": -0.006640106241699861,
+          "ci95_low": -0.035889774236387846,
+          "ci95_high": 0.0239043824701195,
+          "bootstrap_std": 0.015495045890952101,
+          "probability_delta_gt_0": 0.3206
+        },
+        "macro_f1_delta": {
+          "point": 0.06600107561510948,
+          "ci95_low": -0.009084087330369289,
+          "ci95_high": 0.1310982693050519,
+          "bootstrap_std": 0.03547253600577012,
+          "probability_delta_gt_0": 0.96
+        }
+      }
+    }
+  ],
+  "holm_family": "three A-FUSION comparisons"
+}

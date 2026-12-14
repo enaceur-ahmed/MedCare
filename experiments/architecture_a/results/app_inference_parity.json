@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-05T21:59:12.310172+00:00",
+  "records": [
+    {
+      "row": 0,
+      "validation_index": 5,
+      "img_id": "PAT_1549_1882_230.png",
+      "diagnostic": "SEK",
+      "image_tensor_max_abs_diff": 0.0,
+      "tabular_matrix_vs_batch_max_abs_diff": 0.0,
+      "fusion_prob_vs_direct_max_abs_diff": 0.0,
+      "tabular_prob_vs_direct_max_abs_diff": 0.0,
+      "saved_fusion_prob_max_abs_diff": 1.4901161193847656e-08,
+      "saved_tabular_prob_max_abs_diff": 2.9802322387695312e-08,
+      "fallback_vs_primary_tabular_max_abs_diff": 0.0,
+      "app_pred": 4,
+      "direct_pred": 4,
+      "fallback_pred": 0,
+      "saved_pred": 4
+    },
+    {
+      "row": 1,
+      "validation_index": 9,
+      "img_id": "PAT_705_4015_413.png",
+      "diagnostic": "ACK",
+      "image_tensor_max_abs_diff": 0.0,
+      "tabular_matrix_vs_batch_max_abs_diff": 0.0,
+      "fusion_prob_vs_direct_max_abs_diff": 0.0,
+      "tabular_prob_vs_direct_max_abs_diff": 0.0,
+      "saved_fusion_prob_max_abs_diff": 8.549250196665525e-11,
+      "saved_tabular_prob_max_abs_diff": 2.2351741790771484e-08,
+      "fallback_vs_primary_tabular_max_abs_diff": 0.0,
+      "app_pred": 0,
+      "direct_pred": 0,
+      "fallback_pred": 1,
+      "saved_pred": 0
+    },
+    {
+      "row": 2,
+      "validation_index": 11,
+      "img_id": "PAT_967_1827_247.png",
+      "diagnostic": "BCC",
+      "image_tensor_max_abs_diff": 0.0,
+      "tabular_matrix_vs_batch_max_abs_diff": 0.0,
+      "fusion_prob_vs_direct_max_abs_diff": 0.0,
+      "tabular_prob_vs_direct_max_abs_diff": 0.0,
+      "saved_fusion_prob_max_abs_diff": 1.280568540096283e-09,
+      "saved_tabular_prob_max_abs_diff": 1.7462298274040222e-10,
+      "fallback_vs_primary_tabular_max_abs_diff": 0.0,
+      "app_pred": 1,
+      "direct_pred": 1,
+      "fallback_pred": 1,
+      "saved_pred": 1
+    }
+  ],
+  "ok": true,
+  "note": "App-side preprocessing and inference compared with the batch validation pipeline and saved Architecture A validation predictions. A dtype anchor row makes single-record preprocessing match batch preprocessing under pandas 3.0."
+}

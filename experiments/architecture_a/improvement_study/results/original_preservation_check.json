@@ -1,0 +1,13 @@
+{
+  "manifest_exists": true,
+  "checked_at": "2026-12-06T17:27:18.455746+00:00",
+  "checked_file_count": 31,
+  "changed": [],
+  "missing": [],
+  "extra_files_outside_manifest": [],
+  "image_file_count": 2301,
+  "image_total_bytes": 7198930432,
+  "image_file_count_matches_manifest": true,
+  "image_total_bytes_matches_manifest": true,
+  "ok": true
+}

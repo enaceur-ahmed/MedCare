@@ -1,0 +1,3125 @@
+{
+  "phase": "1.1",
+  "title": "Duplicate Image & Label Conflict Investigation",
+  "generated_at": "2026-12-06T17:39:11.214310+00:00",
+  "scope": "Read-only duplicate-image and label-conflict audit; no training, evaluation, or original-file changes.",
+  "source": {
+    "metadata_csv": "metadata.csv",
+    "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "metadata_sha256_matches_phase1": true,
+    "image_content_duplicates": "experiments/architecture_a/improvement_study/results/image_content_duplicates.json",
+    "split_manifest": "experiments/architecture_a/manifests/split_manifest.json",
+    "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81"
+  },
+  "method": {
+    "duplicate_source": "Phase 1 exact byte-level SHA-256 duplicate groups.",
+    "file_hash": "SHA-256 of the file bytes, recomputed for every group member.",
+    "pixel_hash": "SHA-256 of the decoded native-mode pixel array, including alpha where present.",
+    "pixel_comparison": "Element-by-element equality of decoded native-mode arrays.",
+    "metadata_join": "Exactly one metadata row matched by img_id for every file.",
+    "lesion_key": "Composite (patient_id, lesion_id); lesion_id alone is not used.",
+    "split_source": "Frozen Architecture A split manifest img_ids lists."
+  },
+  "summary": {
+    "duplicate_group_count": 15,
+    "duplicate_file_count": 30,
+    "byte_identical_group_count": 15,
+    "pixel_identical_group_count": 15,
+    "visually_similar_only_group_count": 0,
+    "same_patient_group_count": 15,
+    "same_composite_lesion_group_count": 0,
+    "different_composite_lesion_group_count": 15,
+    "different_patient_group_count": 0,
+    "label_conflict_group_count": 12,
+    "same_label_group_count": 3,
+    "same_lesion_label_conflict_count": 0,
+    "different_lesion_label_conflict_count": 12,
+    "different_patient_label_conflict_count": 0,
+    "cross_split_group_count": 0,
+    "within_split_group_count": 15,
+    "unique_patient_count": 12,
+    "unique_patient_conflict_count": 9,
+    "unique_patient_same_label_count": 3,
+    "records_requiring_label_review": 24,
+    "records_requiring_duplicate_linkage_review": 30
+  },
+  "groups_by_split": {
+    "test": 8,
+    "train": 5,
+    "validation": 2
+  },
+  "conflict_groups_by_split": {
+    "test": 6,
+    "train": 4,
+    "validation": 2
+  },
+  "same_label_groups_by_split": {
+    "test": 2,
+    "train": 1
+  },
+  "patients_with_multiple_groups": [
+    {
+      "patient_id": "PAT_38",
+      "group_ids": [
+        "D09",
+        "D11"
+      ],
+      "lesion_ids": [
+        1002,
+        1003
+      ]
+    },
+    {
+      "patient_id": "PAT_570",
+      "group_ids": [
+        "D06",
+        "D14"
+      ],
+      "lesion_ids": [
+        1084,
+        1085
+      ]
+    },
+    {
+      "patient_id": "PAT_691",
+      "group_ids": [
+        "D01",
+        "D05"
+      ],
+      "lesion_ids": [
+        1311,
+        3994
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "D01",
+      "sha256": "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50",
+      "count": 2,
+      "files": [
+        "PAT_691_1311_890.png",
+        "PAT_691_3994_791.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1133x1133"
+        ],
+        "modes": [
+          "RGB"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          1792191
+        ],
+        "file_sha256": [
+          "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50",
+          "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50"
+        ],
+        "pixel_sha256": [
+          "8a31ae91769293483463a2cabbb7301b86c5e807d4b65d73e3ad8b6d5748754b",
+          "8a31ae91769293483463a2cabbb7301b86c5e807d4b65d73e3ad8b6d5748754b"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_691_1311_890.png",
+          "patient_id": "PAT_691",
+          "lesion_id": 1311,
+          "composite_lesion_key": "PAT_691|1311",
+          "split": "test",
+          "file": "PAT_691_1311_890.png",
+          "relative_path": "images/imgs_part_2/PAT_691_1311_890.png",
+          "file_sha256": "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50",
+          "file_sha256_short": "0a8d541f072a",
+          "pixel_sha256": "8a31ae91769293483463a2cabbb7301b86c5e807d4b65d73e3ad8b6d5748754b",
+          "pixel_sha256_short": "8a31ae917692",
+          "file_size_bytes": 1792191,
+          "width": 1133,
+          "height": 1133,
+          "dimensions": "1133x1133",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_691",
+            "lesion_id": 1311,
+            "smoke": false,
+            "drink": true,
+            "background_father": "POMERANIA",
+            "background_mother": "GERMANY",
+            "age": 56,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": false,
+            "has_sewage_system": true,
+            "fitspatrick": 1.0,
+            "region": "FOREARM",
+            "diameter_1": 20.0,
+            "diameter_2": 15.0,
+            "diagnostic": "BCC",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "True",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_691_1311_890.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_691_3994_791.png",
+          "patient_id": "PAT_691",
+          "lesion_id": 3994,
+          "composite_lesion_key": "PAT_691|3994",
+          "split": "test",
+          "file": "PAT_691_3994_791.png",
+          "relative_path": "images/imgs_part_2/PAT_691_3994_791.png",
+          "file_sha256": "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50",
+          "file_sha256_short": "0a8d541f072a",
+          "pixel_sha256": "8a31ae91769293483463a2cabbb7301b86c5e807d4b65d73e3ad8b6d5748754b",
+          "pixel_sha256_short": "8a31ae917692",
+          "file_size_bytes": 1792191,
+          "width": 1133,
+          "height": 1133,
+          "dimensions": "1133x1133",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_691",
+            "lesion_id": 3994,
+            "smoke": false,
+            "drink": true,
+            "background_father": "POMERANIA",
+            "background_mother": "GERMANY",
+            "age": 56,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": false,
+            "has_sewage_system": true,
+            "fitspatrick": 1.0,
+            "region": "FOREARM",
+            "diameter_1": 10.0,
+            "diameter_2": 10.0,
+            "diagnostic": "ACK",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "True",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_691_3994_791.png",
+            "biopsed": false
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_691"
+        ],
+        "lesion_ids": [
+          1311,
+          3994
+        ],
+        "composite_lesion_keys": [
+          "PAT_691|1311",
+          "PAT_691|3994"
+        ],
+        "diagnostics": [
+          "BCC",
+          "ACK"
+        ],
+        "biopsed_values": [
+          true,
+          false
+        ],
+        "regions": [
+          "FOREARM"
+        ],
+        "ages": [
+          56
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "biopsed",
+        "diameter_1",
+        "diameter_2"
+      ],
+      "identical_clinical_fields": [
+        "age",
+        "gender",
+        "region",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D02",
+      "sha256": "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42",
+      "count": 2,
+      "files": [
+        "PAT_528_3072_615.png",
+        "PAT_528_993_589.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1242x1242"
+        ],
+        "modes": [
+          "RGB"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          2920830
+        ],
+        "file_sha256": [
+          "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42",
+          "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42"
+        ],
+        "pixel_sha256": [
+          "a9bac52832664c05a6f00ca238f92ef053b5e1c65deea35a0e5e472179fabba3",
+          "a9bac52832664c05a6f00ca238f92ef053b5e1c65deea35a0e5e472179fabba3"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_528_3072_615.png",
+          "patient_id": "PAT_528",
+          "lesion_id": 3072,
+          "composite_lesion_key": "PAT_528|3072",
+          "split": "train",
+          "file": "PAT_528_3072_615.png",
+          "relative_path": "images/imgs_part_1/PAT_528_3072_615.png",
+          "file_sha256": "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42",
+          "file_sha256_short": "13116b2842e7",
+          "pixel_sha256": "a9bac52832664c05a6f00ca238f92ef053b5e1c65deea35a0e5e472179fabba3",
+          "pixel_sha256_short": "a9bac5283266",
+          "file_size_bytes": 2920830,
+          "width": 1242,
+          "height": 1242,
+          "dimensions": "1242x1242",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_528",
+            "lesion_id": 3072,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 75,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FOREARM",
+            "diameter_1": 8.0,
+            "diameter_2": 6.0,
+            "diagnostic": "ACK",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_528_3072_615.png",
+            "biopsed": false
+          }
+        },
+        {
+          "img_id": "PAT_528_993_589.png",
+          "patient_id": "PAT_528",
+          "lesion_id": 993,
+          "composite_lesion_key": "PAT_528|993",
+          "split": "train",
+          "file": "PAT_528_993_589.png",
+          "relative_path": "images/imgs_part_1/PAT_528_993_589.png",
+          "file_sha256": "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42",
+          "file_sha256_short": "13116b2842e7",
+          "pixel_sha256": "a9bac52832664c05a6f00ca238f92ef053b5e1c65deea35a0e5e472179fabba3",
+          "pixel_sha256_short": "a9bac5283266",
+          "file_size_bytes": 2920830,
+          "width": 1242,
+          "height": 1242,
+          "dimensions": "1242x1242",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_528",
+            "lesion_id": 993,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 75,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "ARM",
+            "diameter_1": 8.0,
+            "diameter_2": 6.0,
+            "diagnostic": "ACK",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_528_993_589.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_528"
+        ],
+        "lesion_ids": [
+          3072,
+          993
+        ],
+        "composite_lesion_keys": [
+          "PAT_528|3072",
+          "PAT_528|993"
+        ],
+        "diagnostics": [
+          "ACK"
+        ],
+        "biopsed_values": [
+          false,
+          true
+        ],
+        "regions": [
+          "FOREARM",
+          "ARM"
+        ],
+        "ages": [
+          75
+        ],
+        "splits": [
+          "train"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": false,
+        "conflict_type": "same_patient_different_lesion_same_label_duplicate"
+      },
+      "differing_clinical_fields": [
+        "biopsed",
+        "region"
+      ],
+      "identical_clinical_fields": [
+        "diagnostic",
+        "age",
+        "gender",
+        "fitspatrick",
+        "diameter_1",
+        "diameter_2",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "medium",
+        "action": "Manual duplicate-linkage review only; no label adjudication is required. Do not delete or deduplicate automatically."
+      },
+      "plausible_data_level_cause": "The diagnostic labels agree, but the two different lesion records have different region and/or diameter values and share the same image bytes. This is compatible with image-to-record linkage/export duplication; no label conflict is present."
+    },
+    {
+      "group_id": "D03",
+      "sha256": "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e",
+      "count": 2,
+      "files": [
+        "PAT_419_2767_323.png",
+        "PAT_419_833_148.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "750x750"
+        ],
+        "modes": [
+          "RGB"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          800581
+        ],
+        "file_sha256": [
+          "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e",
+          "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e"
+        ],
+        "pixel_sha256": [
+          "4ec4e3764cab263b03e04f98e37347d1d83a6fcc4acf2be95b18f347784287d4",
+          "4ec4e3764cab263b03e04f98e37347d1d83a6fcc4acf2be95b18f347784287d4"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_419_2767_323.png",
+          "patient_id": "PAT_419",
+          "lesion_id": 2767,
+          "composite_lesion_key": "PAT_419|2767",
+          "split": "validation",
+          "file": "PAT_419_2767_323.png",
+          "relative_path": "images/imgs_part_1/PAT_419_2767_323.png",
+          "file_sha256": "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e",
+          "file_sha256_short": "1ae85988730f",
+          "pixel_sha256": "4ec4e3764cab263b03e04f98e37347d1d83a6fcc4acf2be95b18f347784287d4",
+          "pixel_sha256_short": "4ec4e3764cab",
+          "file_size_bytes": 800581,
+          "width": 750,
+          "height": 750,
+          "dimensions": "750x750",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_419",
+            "lesion_id": 2767,
+            "smoke": false,
+            "drink": false,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 80,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": true,
+            "cancer_history": false,
+            "has_piped_water": false,
+            "has_sewage_system": false,
+            "fitspatrick": 2.0,
+            "region": "FOREARM",
+            "diameter_1": 7.0,
+            "diameter_2": 5.0,
+            "diagnostic": "ACK",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "False",
+            "img_id": "PAT_419_2767_323.png",
+            "biopsed": false
+          }
+        },
+        {
+          "img_id": "PAT_419_833_148.png",
+          "patient_id": "PAT_419",
+          "lesion_id": 833,
+          "composite_lesion_key": "PAT_419|833",
+          "split": "validation",
+          "file": "PAT_419_833_148.png",
+          "relative_path": "images/imgs_part_1/PAT_419_833_148.png",
+          "file_sha256": "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e",
+          "file_sha256_short": "1ae85988730f",
+          "pixel_sha256": "4ec4e3764cab263b03e04f98e37347d1d83a6fcc4acf2be95b18f347784287d4",
+          "pixel_sha256_short": "4ec4e3764cab",
+          "file_size_bytes": 800581,
+          "width": 750,
+          "height": 750,
+          "dimensions": "750x750",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_419",
+            "lesion_id": 833,
+            "smoke": false,
+            "drink": false,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 80,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": true,
+            "cancer_history": false,
+            "has_piped_water": false,
+            "has_sewage_system": false,
+            "fitspatrick": 2.0,
+            "region": "HAND",
+            "diameter_1": 7.0,
+            "diameter_2": 5.0,
+            "diagnostic": "SCC",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_419_833_148.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_419"
+        ],
+        "lesion_ids": [
+          2767,
+          833
+        ],
+        "composite_lesion_keys": [
+          "PAT_419|2767",
+          "PAT_419|833"
+        ],
+        "diagnostics": [
+          "ACK",
+          "SCC"
+        ],
+        "biopsed_values": [
+          false,
+          true
+        ],
+        "regions": [
+          "FOREARM",
+          "HAND"
+        ],
+        "ages": [
+          80
+        ],
+        "splits": [
+          "validation"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "biopsed",
+        "region",
+        "elevation"
+      ],
+      "identical_clinical_fields": [
+        "age",
+        "gender",
+        "fitspatrick",
+        "diameter_1",
+        "diameter_2",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D04",
+      "sha256": "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165",
+      "count": 2,
+      "files": [
+        "PAT_701_1321_156.png",
+        "PAT_701_4056_457.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1025x1025"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          2174394
+        ],
+        "file_sha256": [
+          "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165",
+          "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165"
+        ],
+        "pixel_sha256": [
+          "e66d481901627f34beb2a6d4df199db905ce9cc9c870be92ebeb979cbd18dc84",
+          "e66d481901627f34beb2a6d4df199db905ce9cc9c870be92ebeb979cbd18dc84"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_701_1321_156.png",
+          "patient_id": "PAT_701",
+          "lesion_id": 1321,
+          "composite_lesion_key": "PAT_701|1321",
+          "split": "test",
+          "file": "PAT_701_1321_156.png",
+          "relative_path": "images/imgs_part_2/PAT_701_1321_156.png",
+          "file_sha256": "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165",
+          "file_sha256_short": "1ca244d7c5a0",
+          "pixel_sha256": "e66d481901627f34beb2a6d4df199db905ce9cc9c870be92ebeb979cbd18dc84",
+          "pixel_sha256_short": "e66d48190162",
+          "file_size_bytes": 2174394,
+          "width": 1025,
+          "height": 1025,
+          "dimensions": "1025x1025",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_701",
+            "lesion_id": 1321,
+            "smoke": false,
+            "drink": true,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 69,
+            "pesticide": false,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 10.0,
+            "diameter_2": 5.0,
+            "diagnostic": "SEK",
+            "itch": "False",
+            "grew": "UNK",
+            "hurt": "False",
+            "changed": "UNK",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_701_1321_156.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_701_4056_457.png",
+          "patient_id": "PAT_701",
+          "lesion_id": 4056,
+          "composite_lesion_key": "PAT_701|4056",
+          "split": "test",
+          "file": "PAT_701_4056_457.png",
+          "relative_path": "images/imgs_part_2/PAT_701_4056_457.png",
+          "file_sha256": "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165",
+          "file_sha256_short": "1ca244d7c5a0",
+          "pixel_sha256": "e66d481901627f34beb2a6d4df199db905ce9cc9c870be92ebeb979cbd18dc84",
+          "pixel_sha256_short": "e66d48190162",
+          "file_size_bytes": 2174394,
+          "width": 1025,
+          "height": 1025,
+          "dimensions": "1025x1025",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_701",
+            "lesion_id": 4056,
+            "smoke": false,
+            "drink": true,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 69,
+            "pesticide": false,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 10.0,
+            "diameter_2": 5.0,
+            "diagnostic": "SEK",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_701_4056_457.png",
+            "biopsed": false
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_701"
+        ],
+        "lesion_ids": [
+          1321,
+          4056
+        ],
+        "composite_lesion_keys": [
+          "PAT_701|1321",
+          "PAT_701|4056"
+        ],
+        "diagnostics": [
+          "SEK"
+        ],
+        "biopsed_values": [
+          true,
+          false
+        ],
+        "regions": [
+          "FACE"
+        ],
+        "ages": [
+          69
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": false,
+        "conflict_type": "same_patient_different_lesion_same_label_duplicate"
+      },
+      "differing_clinical_fields": [
+        "biopsed",
+        "grew",
+        "changed"
+      ],
+      "identical_clinical_fields": [
+        "diagnostic",
+        "age",
+        "gender",
+        "region",
+        "fitspatrick",
+        "diameter_1",
+        "diameter_2",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "hurt",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "medium",
+        "action": "Manual duplicate-linkage review only; no label adjudication is required. Do not delete or deduplicate automatically."
+      },
+      "plausible_data_level_cause": "The diagnostic labels agree and key clinical values are similar, but two different lesion IDs share the same image bytes. This is compatible with duplicate image export or duplicate lesion records; no label conflict is present."
+    },
+    {
+      "group_id": "D05",
+      "sha256": "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc",
+      "count": 2,
+      "files": [
+        "PAT_691_1311_2.png",
+        "PAT_691_3994_671.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "2430x2429"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          12726318
+        ],
+        "file_sha256": [
+          "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc",
+          "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc"
+        ],
+        "pixel_sha256": [
+          "4f872c00d3c6d90bf2ee75d1f6821c8a998756c1adf2fbc532998ca08b0714f4",
+          "4f872c00d3c6d90bf2ee75d1f6821c8a998756c1adf2fbc532998ca08b0714f4"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_691_1311_2.png",
+          "patient_id": "PAT_691",
+          "lesion_id": 1311,
+          "composite_lesion_key": "PAT_691|1311",
+          "split": "test",
+          "file": "PAT_691_1311_2.png",
+          "relative_path": "images/imgs_part_2/PAT_691_1311_2.png",
+          "file_sha256": "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc",
+          "file_sha256_short": "41fcc309522e",
+          "pixel_sha256": "4f872c00d3c6d90bf2ee75d1f6821c8a998756c1adf2fbc532998ca08b0714f4",
+          "pixel_sha256_short": "4f872c00d3c6",
+          "file_size_bytes": 12726318,
+          "width": 2430,
+          "height": 2429,
+          "dimensions": "2430x2429",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_691",
+            "lesion_id": 1311,
+            "smoke": false,
+            "drink": true,
+            "background_father": "POMERANIA",
+            "background_mother": "GERMANY",
+            "age": 56,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": false,
+            "has_sewage_system": true,
+            "fitspatrick": 1.0,
+            "region": "FOREARM",
+            "diameter_1": 20.0,
+            "diameter_2": 15.0,
+            "diagnostic": "BCC",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "True",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_691_1311_2.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_691_3994_671.png",
+          "patient_id": "PAT_691",
+          "lesion_id": 3994,
+          "composite_lesion_key": "PAT_691|3994",
+          "split": "test",
+          "file": "PAT_691_3994_671.png",
+          "relative_path": "images/imgs_part_2/PAT_691_3994_671.png",
+          "file_sha256": "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc",
+          "file_sha256_short": "41fcc309522e",
+          "pixel_sha256": "4f872c00d3c6d90bf2ee75d1f6821c8a998756c1adf2fbc532998ca08b0714f4",
+          "pixel_sha256_short": "4f872c00d3c6",
+          "file_size_bytes": 12726318,
+          "width": 2430,
+          "height": 2429,
+          "dimensions": "2430x2429",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_691",
+            "lesion_id": 3994,
+            "smoke": false,
+            "drink": true,
+            "background_father": "POMERANIA",
+            "background_mother": "GERMANY",
+            "age": 56,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": false,
+            "has_sewage_system": true,
+            "fitspatrick": 1.0,
+            "region": "FOREARM",
+            "diameter_1": 10.0,
+            "diameter_2": 10.0,
+            "diagnostic": "ACK",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "True",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_691_3994_671.png",
+            "biopsed": false
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_691"
+        ],
+        "lesion_ids": [
+          1311,
+          3994
+        ],
+        "composite_lesion_keys": [
+          "PAT_691|1311",
+          "PAT_691|3994"
+        ],
+        "diagnostics": [
+          "BCC",
+          "ACK"
+        ],
+        "biopsed_values": [
+          true,
+          false
+        ],
+        "regions": [
+          "FOREARM"
+        ],
+        "ages": [
+          56
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "biopsed",
+        "diameter_1",
+        "diameter_2"
+      ],
+      "identical_clinical_fields": [
+        "age",
+        "gender",
+        "region",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D06",
+      "sha256": "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e",
+      "count": 2,
+      "files": [
+        "PAT_570_1084_637.png",
+        "PAT_570_1085_344.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1136x1136"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          1793541
+        ],
+        "file_sha256": [
+          "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e",
+          "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e"
+        ],
+        "pixel_sha256": [
+          "29a60cd3ae773d9a6c41d797579cb85e0e9f5a340ec3d71ac080604e481446ad",
+          "29a60cd3ae773d9a6c41d797579cb85e0e9f5a340ec3d71ac080604e481446ad"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_570_1084_637.png",
+          "patient_id": "PAT_570",
+          "lesion_id": 1084,
+          "composite_lesion_key": "PAT_570|1084",
+          "split": "test",
+          "file": "PAT_570_1084_637.png",
+          "relative_path": "images/imgs_part_1/PAT_570_1084_637.png",
+          "file_sha256": "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e",
+          "file_sha256_short": "57be82296221",
+          "pixel_sha256": "29a60cd3ae773d9a6c41d797579cb85e0e9f5a340ec3d71ac080604e481446ad",
+          "pixel_sha256_short": "29a60cd3ae77",
+          "file_size_bytes": 1793541,
+          "width": 1136,
+          "height": 1136,
+          "dimensions": "1136x1136",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_570",
+            "lesion_id": 1084,
+            "smoke": false,
+            "drink": false,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 43,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "EAR",
+            "diameter_1": 7.0,
+            "diameter_2": 5.0,
+            "diagnostic": "SCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_570_1084_637.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_570_1085_344.png",
+          "patient_id": "PAT_570",
+          "lesion_id": 1085,
+          "composite_lesion_key": "PAT_570|1085",
+          "split": "test",
+          "file": "PAT_570_1085_344.png",
+          "relative_path": "images/imgs_part_1/PAT_570_1085_344.png",
+          "file_sha256": "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e",
+          "file_sha256_short": "57be82296221",
+          "pixel_sha256": "29a60cd3ae773d9a6c41d797579cb85e0e9f5a340ec3d71ac080604e481446ad",
+          "pixel_sha256_short": "29a60cd3ae77",
+          "file_size_bytes": 1793541,
+          "width": 1136,
+          "height": 1136,
+          "dimensions": "1136x1136",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_570",
+            "lesion_id": 1085,
+            "smoke": false,
+            "drink": false,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 43,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 15.0,
+            "diameter_2": 13.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_570_1085_344.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_570"
+        ],
+        "lesion_ids": [
+          1084,
+          1085
+        ],
+        "composite_lesion_keys": [
+          "PAT_570|1084",
+          "PAT_570|1085"
+        ],
+        "diagnostics": [
+          "SCC",
+          "BCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "EAR",
+          "FACE"
+        ],
+        "ages": [
+          43
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D07",
+      "sha256": "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0",
+      "count": 2,
+      "files": [
+        "PAT_311_666_191.png",
+        "PAT_311_667_416.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "632x632"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          527115
+        ],
+        "file_sha256": [
+          "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0",
+          "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0"
+        ],
+        "pixel_sha256": [
+          "885726828d06b28d061c01f406947515ba1edda6273a29a1bc65e081612bbc37",
+          "885726828d06b28d061c01f406947515ba1edda6273a29a1bc65e081612bbc37"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_311_666_191.png",
+          "patient_id": "PAT_311",
+          "lesion_id": 666,
+          "composite_lesion_key": "PAT_311|666",
+          "split": "test",
+          "file": "PAT_311_666_191.png",
+          "relative_path": "images/imgs_part_1/PAT_311_666_191.png",
+          "file_sha256": "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0",
+          "file_sha256_short": "5e0296e7e90a",
+          "pixel_sha256": "885726828d06b28d061c01f406947515ba1edda6273a29a1bc65e081612bbc37",
+          "pixel_sha256_short": "885726828d06",
+          "file_size_bytes": 527115,
+          "width": 632,
+          "height": 632,
+          "dimensions": "632x632",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_311",
+            "lesion_id": 666,
+            "smoke": true,
+            "drink": false,
+            "background_father": "ITALY",
+            "background_mother": "GERMANY",
+            "age": 66,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "CHEST",
+            "diameter_1": 8.0,
+            "diameter_2": 6.0,
+            "diagnostic": "SCC",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_311_666_191.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_311_667_416.png",
+          "patient_id": "PAT_311",
+          "lesion_id": 667,
+          "composite_lesion_key": "PAT_311|667",
+          "split": "test",
+          "file": "PAT_311_667_416.png",
+          "relative_path": "images/imgs_part_1/PAT_311_667_416.png",
+          "file_sha256": "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0",
+          "file_sha256_short": "5e0296e7e90a",
+          "pixel_sha256": "885726828d06b28d061c01f406947515ba1edda6273a29a1bc65e081612bbc37",
+          "pixel_sha256_short": "885726828d06",
+          "file_size_bytes": 527115,
+          "width": 632,
+          "height": 632,
+          "dimensions": "632x632",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_311",
+            "lesion_id": 667,
+            "smoke": true,
+            "drink": false,
+            "background_father": "ITALY",
+            "background_mother": "GERMANY",
+            "age": 66,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FOREARM",
+            "diameter_1": 10.0,
+            "diameter_2": 6.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_311_667_416.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_311"
+        ],
+        "lesion_ids": [
+          666,
+          667
+        ],
+        "composite_lesion_keys": [
+          "PAT_311|666",
+          "PAT_311|667"
+        ],
+        "diagnostics": [
+          "SCC",
+          "BCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "CHEST",
+          "FOREARM"
+        ],
+        "ages": [
+          66
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "diameter_2",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D08",
+      "sha256": "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038",
+      "count": 2,
+      "files": [
+        "PAT_202_307_424.png",
+        "PAT_202_308_721.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "815x814"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          867015
+        ],
+        "file_sha256": [
+          "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038",
+          "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038"
+        ],
+        "pixel_sha256": [
+          "c7be74023a746bc92f2a9de3d5401b005816b95fc8945242f134a59d8f43abca",
+          "c7be74023a746bc92f2a9de3d5401b005816b95fc8945242f134a59d8f43abca"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_202_307_424.png",
+          "patient_id": "PAT_202",
+          "lesion_id": 307,
+          "composite_lesion_key": "PAT_202|307",
+          "split": "test",
+          "file": "PAT_202_307_424.png",
+          "relative_path": "images/imgs_part_1/PAT_202_307_424.png",
+          "file_sha256": "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038",
+          "file_sha256_short": "64eb82d804e7",
+          "pixel_sha256": "c7be74023a746bc92f2a9de3d5401b005816b95fc8945242f134a59d8f43abca",
+          "pixel_sha256_short": "c7be74023a74",
+          "file_size_bytes": 867015,
+          "width": 815,
+          "height": 814,
+          "dimensions": "815x814",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_202",
+            "lesion_id": 307,
+            "smoke": false,
+            "drink": false,
+            "background_father": "ITALY",
+            "background_mother": "UNK",
+            "age": 77,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 3.0,
+            "region": "NOSE",
+            "diameter_1": 4.0,
+            "diameter_2": 3.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_202_307_424.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_202_308_721.png",
+          "patient_id": "PAT_202",
+          "lesion_id": 308,
+          "composite_lesion_key": "PAT_202|308",
+          "split": "test",
+          "file": "PAT_202_308_721.png",
+          "relative_path": "images/imgs_part_1/PAT_202_308_721.png",
+          "file_sha256": "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038",
+          "file_sha256_short": "64eb82d804e7",
+          "pixel_sha256": "c7be74023a746bc92f2a9de3d5401b005816b95fc8945242f134a59d8f43abca",
+          "pixel_sha256_short": "c7be74023a74",
+          "file_size_bytes": 867015,
+          "width": 815,
+          "height": 814,
+          "dimensions": "815x814",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_202",
+            "lesion_id": 308,
+            "smoke": false,
+            "drink": false,
+            "background_father": "ITALY",
+            "background_mother": "UNK",
+            "age": 77,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 3.0,
+            "region": "FOREARM",
+            "diameter_1": 11.0,
+            "diameter_2": 6.0,
+            "diagnostic": "ACK",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_202_308_721.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_202"
+        ],
+        "lesion_ids": [
+          307,
+          308
+        ],
+        "composite_lesion_keys": [
+          "PAT_202|307",
+          "PAT_202|308"
+        ],
+        "diagnostics": [
+          "BCC",
+          "ACK"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "NOSE",
+          "FOREARM"
+        ],
+        "ages": [
+          77
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D09",
+      "sha256": "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0",
+      "count": 2,
+      "files": [
+        "PAT_38_1002_34.png",
+        "PAT_38_1003_68.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "406x406"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          382461
+        ],
+        "file_sha256": [
+          "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0",
+          "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0"
+        ],
+        "pixel_sha256": [
+          "d8ee36966214e91754ab7916898ff8a6a51303947636d7209d00031d9b3690e2",
+          "d8ee36966214e91754ab7916898ff8a6a51303947636d7209d00031d9b3690e2"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_38_1002_34.png",
+          "patient_id": "PAT_38",
+          "lesion_id": 1002,
+          "composite_lesion_key": "PAT_38|1002",
+          "split": "train",
+          "file": "PAT_38_1002_34.png",
+          "relative_path": "images/imgs_part_1/PAT_38_1002_34.png",
+          "file_sha256": "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0",
+          "file_sha256_short": "68f38859eb5a",
+          "pixel_sha256": "d8ee36966214e91754ab7916898ff8a6a51303947636d7209d00031d9b3690e2",
+          "pixel_sha256_short": "d8ee36966214",
+          "file_size_bytes": 382461,
+          "width": 406,
+          "height": 406,
+          "dimensions": "406x406",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_38",
+            "lesion_id": 1002,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 53,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 1.0,
+            "region": "FACE",
+            "diameter_1": 4.0,
+            "diameter_2": 3.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "True",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_38_1002_34.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_38_1003_68.png",
+          "patient_id": "PAT_38",
+          "lesion_id": 1003,
+          "composite_lesion_key": "PAT_38|1003",
+          "split": "train",
+          "file": "PAT_38_1003_68.png",
+          "relative_path": "images/imgs_part_1/PAT_38_1003_68.png",
+          "file_sha256": "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0",
+          "file_sha256_short": "68f38859eb5a",
+          "pixel_sha256": "d8ee36966214e91754ab7916898ff8a6a51303947636d7209d00031d9b3690e2",
+          "pixel_sha256_short": "d8ee36966214",
+          "file_size_bytes": 382461,
+          "width": 406,
+          "height": 406,
+          "dimensions": "406x406",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_38",
+            "lesion_id": 1003,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 53,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 1.0,
+            "region": "ARM",
+            "diameter_1": 9.0,
+            "diameter_2": 6.0,
+            "diagnostic": "ACK",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "False",
+            "img_id": "PAT_38_1003_68.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_38"
+        ],
+        "lesion_ids": [
+          1002,
+          1003
+        ],
+        "composite_lesion_keys": [
+          "PAT_38|1002",
+          "PAT_38|1003"
+        ],
+        "diagnostics": [
+          "BCC",
+          "ACK"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "FACE",
+          "ARM"
+        ],
+        "ages": [
+          53
+        ],
+        "splits": [
+          "train"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2",
+        "grew",
+        "hurt",
+        "bleed",
+        "elevation"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "changed",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D10",
+      "sha256": "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2",
+      "count": 2,
+      "files": [
+        "PAT_759_1433_914.png",
+        "PAT_759_1538_566.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "502x502"
+        ],
+        "modes": [
+          "RGB"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          247030
+        ],
+        "file_sha256": [
+          "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2",
+          "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2"
+        ],
+        "pixel_sha256": [
+          "a6cdde957e07257ceac98f9538cf0e90dc91caaacc919305496f23ea0490a32c",
+          "a6cdde957e07257ceac98f9538cf0e90dc91caaacc919305496f23ea0490a32c"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_759_1433_914.png",
+          "patient_id": "PAT_759",
+          "lesion_id": 1433,
+          "composite_lesion_key": "PAT_759|1433",
+          "split": "train",
+          "file": "PAT_759_1433_914.png",
+          "relative_path": "images/imgs_part_2/PAT_759_1433_914.png",
+          "file_sha256": "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2",
+          "file_sha256_short": "8148753acbbf",
+          "pixel_sha256": "a6cdde957e07257ceac98f9538cf0e90dc91caaacc919305496f23ea0490a32c",
+          "pixel_sha256_short": "a6cdde957e07",
+          "file_size_bytes": 247030,
+          "width": 502,
+          "height": 502,
+          "dimensions": "502x502",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_759",
+            "lesion_id": 1433,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 74,
+            "pesticide": false,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 2.0,
+            "region": "BACK",
+            "diameter_1": 15.0,
+            "diameter_2": 15.0,
+            "diagnostic": "NEV",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_759_1433_914.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_759_1538_566.png",
+          "patient_id": "PAT_759",
+          "lesion_id": 1538,
+          "composite_lesion_key": "PAT_759|1538",
+          "split": "train",
+          "file": "PAT_759_1538_566.png",
+          "relative_path": "images/imgs_part_2/PAT_759_1538_566.png",
+          "file_sha256": "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2",
+          "file_sha256_short": "8148753acbbf",
+          "pixel_sha256": "a6cdde957e07257ceac98f9538cf0e90dc91caaacc919305496f23ea0490a32c",
+          "pixel_sha256_short": "a6cdde957e07",
+          "file_size_bytes": 247030,
+          "width": 502,
+          "height": 502,
+          "dimensions": "502x502",
+          "mode": "RGB",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_759",
+            "lesion_id": 1538,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 74,
+            "pesticide": false,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 2.0,
+            "region": "NOSE",
+            "diameter_1": 5.0,
+            "diameter_2": 3.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_759_1538_566.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_759"
+        ],
+        "lesion_ids": [
+          1433,
+          1538
+        ],
+        "composite_lesion_keys": [
+          "PAT_759|1433",
+          "PAT_759|1538"
+        ],
+        "diagnostics": [
+          "NEV",
+          "BCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "BACK",
+          "NOSE"
+        ],
+        "ages": [
+          74
+        ],
+        "splits": [
+          "train"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2",
+        "itch",
+        "grew",
+        "bleed"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "hurt",
+        "changed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D11",
+      "sha256": "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50",
+      "count": 2,
+      "files": [
+        "PAT_38_1002_668.png",
+        "PAT_38_1003_226.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1063x1064"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          2894499
+        ],
+        "file_sha256": [
+          "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50",
+          "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50"
+        ],
+        "pixel_sha256": [
+          "336a4a959c2cbc111a9855cc40cde851d16efe8e517f1f983e914b37bdf1eac0",
+          "336a4a959c2cbc111a9855cc40cde851d16efe8e517f1f983e914b37bdf1eac0"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_38_1002_668.png",
+          "patient_id": "PAT_38",
+          "lesion_id": 1002,
+          "composite_lesion_key": "PAT_38|1002",
+          "split": "train",
+          "file": "PAT_38_1002_668.png",
+          "relative_path": "images/imgs_part_1/PAT_38_1002_668.png",
+          "file_sha256": "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50",
+          "file_sha256_short": "d409bcc6321c",
+          "pixel_sha256": "336a4a959c2cbc111a9855cc40cde851d16efe8e517f1f983e914b37bdf1eac0",
+          "pixel_sha256_short": "336a4a959c2c",
+          "file_size_bytes": 2894499,
+          "width": 1063,
+          "height": 1064,
+          "dimensions": "1063x1064",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_38",
+            "lesion_id": 1002,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 53,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 1.0,
+            "region": "FACE",
+            "diameter_1": 4.0,
+            "diameter_2": 3.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "True",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_38_1002_668.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_38_1003_226.png",
+          "patient_id": "PAT_38",
+          "lesion_id": 1003,
+          "composite_lesion_key": "PAT_38|1003",
+          "split": "train",
+          "file": "PAT_38_1003_226.png",
+          "relative_path": "images/imgs_part_1/PAT_38_1003_226.png",
+          "file_sha256": "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50",
+          "file_sha256_short": "d409bcc6321c",
+          "pixel_sha256": "336a4a959c2cbc111a9855cc40cde851d16efe8e517f1f983e914b37bdf1eac0",
+          "pixel_sha256_short": "336a4a959c2c",
+          "file_size_bytes": 2894499,
+          "width": 1063,
+          "height": 1064,
+          "dimensions": "1063x1064",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_38",
+            "lesion_id": 1003,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 53,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 1.0,
+            "region": "ARM",
+            "diameter_1": 9.0,
+            "diameter_2": 6.0,
+            "diagnostic": "ACK",
+            "itch": "True",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "False",
+            "img_id": "PAT_38_1003_226.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_38"
+        ],
+        "lesion_ids": [
+          1002,
+          1003
+        ],
+        "composite_lesion_keys": [
+          "PAT_38|1002",
+          "PAT_38|1003"
+        ],
+        "diagnostics": [
+          "BCC",
+          "ACK"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "FACE",
+          "ARM"
+        ],
+        "ages": [
+          53
+        ],
+        "splits": [
+          "train"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2",
+        "grew",
+        "hurt",
+        "bleed",
+        "elevation"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "changed",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D12",
+      "sha256": "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9",
+      "count": 2,
+      "files": [
+        "PAT_834_1572_430.png",
+        "PAT_834_1574_276.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1505x1505"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          4230198
+        ],
+        "file_sha256": [
+          "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9",
+          "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9"
+        ],
+        "pixel_sha256": [
+          "e6a1c6f8a914f278e521b13ea49328586222eb6aa6742873a0153b4b7738d594",
+          "e6a1c6f8a914f278e521b13ea49328586222eb6aa6742873a0153b4b7738d594"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_834_1572_430.png",
+          "patient_id": "PAT_834",
+          "lesion_id": 1572,
+          "composite_lesion_key": "PAT_834|1572",
+          "split": "test",
+          "file": "PAT_834_1572_430.png",
+          "relative_path": "images/imgs_part_2/PAT_834_1572_430.png",
+          "file_sha256": "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9",
+          "file_sha256_short": "e6c6e7dde6df",
+          "pixel_sha256": "e6a1c6f8a914f278e521b13ea49328586222eb6aa6742873a0153b4b7738d594",
+          "pixel_sha256_short": "e6a1c6f8a914",
+          "file_size_bytes": 4230198,
+          "width": 1505,
+          "height": 1505,
+          "dimensions": "1505x1505",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_834",
+            "lesion_id": 1572,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 81,
+            "pesticide": false,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 9.0,
+            "diameter_2": 8.0,
+            "diagnostic": "SCC",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_834_1572_430.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_834_1574_276.png",
+          "patient_id": "PAT_834",
+          "lesion_id": 1574,
+          "composite_lesion_key": "PAT_834|1574",
+          "split": "test",
+          "file": "PAT_834_1574_276.png",
+          "relative_path": "images/imgs_part_2/PAT_834_1574_276.png",
+          "file_sha256": "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9",
+          "file_sha256_short": "e6c6e7dde6df",
+          "pixel_sha256": "e6a1c6f8a914f278e521b13ea49328586222eb6aa6742873a0153b4b7738d594",
+          "pixel_sha256_short": "e6a1c6f8a914",
+          "file_size_bytes": 4230198,
+          "width": 1505,
+          "height": 1505,
+          "dimensions": "1505x1505",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_834",
+            "lesion_id": 1574,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 81,
+            "pesticide": false,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": false,
+            "fitspatrick": 2.0,
+            "region": "BACK",
+            "diameter_1": 10.0,
+            "diameter_2": 9.0,
+            "diagnostic": "SCC",
+            "itch": "False",
+            "grew": "False",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "False",
+            "elevation": "True",
+            "img_id": "PAT_834_1574_276.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_834"
+        ],
+        "lesion_ids": [
+          1572,
+          1574
+        ],
+        "composite_lesion_keys": [
+          "PAT_834|1572",
+          "PAT_834|1574"
+        ],
+        "diagnostics": [
+          "SCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "FACE",
+          "BACK"
+        ],
+        "ages": [
+          81
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": false,
+        "conflict_type": "same_patient_different_lesion_same_label_duplicate"
+      },
+      "differing_clinical_fields": [
+        "region",
+        "diameter_1",
+        "diameter_2"
+      ],
+      "identical_clinical_fields": [
+        "diagnostic",
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "medium",
+        "action": "Manual duplicate-linkage review only; no label adjudication is required. Do not delete or deduplicate automatically."
+      },
+      "plausible_data_level_cause": "The diagnostic labels agree, but the two different lesion records have different region and/or diameter values and share the same image bytes. This is compatible with image-to-record linkage/export duplication; no label conflict is present."
+    },
+    {
+      "group_id": "D13",
+      "sha256": "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4",
+      "count": 2,
+      "files": [
+        "PAT_302_650_477.png",
+        "PAT_302_651_529.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "708x707"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          989635
+        ],
+        "file_sha256": [
+          "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4",
+          "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4"
+        ],
+        "pixel_sha256": [
+          "c0840d3164fc269937a5a73eeb3563e6bfe21412dc5a3354526a58b67e148bac",
+          "c0840d3164fc269937a5a73eeb3563e6bfe21412dc5a3354526a58b67e148bac"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_302_650_477.png",
+          "patient_id": "PAT_302",
+          "lesion_id": 650,
+          "composite_lesion_key": "PAT_302|650",
+          "split": "validation",
+          "file": "PAT_302_650_477.png",
+          "relative_path": "images/imgs_part_1/PAT_302_650_477.png",
+          "file_sha256": "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4",
+          "file_sha256_short": "ecb934c6885c",
+          "pixel_sha256": "c0840d3164fc269937a5a73eeb3563e6bfe21412dc5a3354526a58b67e148bac",
+          "pixel_sha256_short": "c0840d3164fc",
+          "file_size_bytes": 989635,
+          "width": 708,
+          "height": 707,
+          "dimensions": "708x707",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_302",
+            "lesion_id": 650,
+            "smoke": true,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 64,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 10.0,
+            "diameter_2": 10.0,
+            "diagnostic": "SCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "True",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_302_650_477.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_302_651_529.png",
+          "patient_id": "PAT_302",
+          "lesion_id": 651,
+          "composite_lesion_key": "PAT_302|651",
+          "split": "validation",
+          "file": "PAT_302_651_529.png",
+          "relative_path": "images/imgs_part_1/PAT_302_651_529.png",
+          "file_sha256": "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4",
+          "file_sha256_short": "ecb934c6885c",
+          "pixel_sha256": "c0840d3164fc269937a5a73eeb3563e6bfe21412dc5a3354526a58b67e148bac",
+          "pixel_sha256_short": "c0840d3164fc",
+          "file_size_bytes": 989635,
+          "width": 708,
+          "height": 707,
+          "dimensions": "708x707",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_302",
+            "lesion_id": 651,
+            "smoke": true,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 64,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": true,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 10.0,
+            "diameter_2": 10.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "True",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_302_651_529.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_302"
+        ],
+        "lesion_ids": [
+          650,
+          651
+        ],
+        "composite_lesion_keys": [
+          "PAT_302|650",
+          "PAT_302|651"
+        ],
+        "diagnostics": [
+          "SCC",
+          "BCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "FACE"
+        ],
+        "ages": [
+          64
+        ],
+        "splits": [
+          "validation"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "region",
+        "fitspatrick",
+        "diameter_1",
+        "diameter_2",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs and different diagnostic labels, but identical region and diameter values. This is compatible with a duplicate metadata record or an image-to-record linkage error; the audit cannot determine which label, if either, is correct."
+    },
+    {
+      "group_id": "D14",
+      "sha256": "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742",
+      "count": 2,
+      "files": [
+        "PAT_570_1084_939.png",
+        "PAT_570_1085_429.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "1315x1315"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          1874469
+        ],
+        "file_sha256": [
+          "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742",
+          "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742"
+        ],
+        "pixel_sha256": [
+          "50b2d768bb0685ca54f556d3bc9e472736d2a92bfd3249c8d28150c95312fe4f",
+          "50b2d768bb0685ca54f556d3bc9e472736d2a92bfd3249c8d28150c95312fe4f"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_570_1084_939.png",
+          "patient_id": "PAT_570",
+          "lesion_id": 1084,
+          "composite_lesion_key": "PAT_570|1084",
+          "split": "test",
+          "file": "PAT_570_1084_939.png",
+          "relative_path": "images/imgs_part_1/PAT_570_1084_939.png",
+          "file_sha256": "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742",
+          "file_sha256_short": "ee72376f4f1a",
+          "pixel_sha256": "50b2d768bb0685ca54f556d3bc9e472736d2a92bfd3249c8d28150c95312fe4f",
+          "pixel_sha256_short": "50b2d768bb06",
+          "file_size_bytes": 1874469,
+          "width": 1315,
+          "height": 1315,
+          "dimensions": "1315x1315",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_570",
+            "lesion_id": 1084,
+            "smoke": false,
+            "drink": false,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 43,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "EAR",
+            "diameter_1": 7.0,
+            "diameter_2": 5.0,
+            "diagnostic": "SCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_570_1084_939.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_570_1085_429.png",
+          "patient_id": "PAT_570",
+          "lesion_id": 1085,
+          "composite_lesion_key": "PAT_570|1085",
+          "split": "test",
+          "file": "PAT_570_1085_429.png",
+          "relative_path": "images/imgs_part_1/PAT_570_1085_429.png",
+          "file_sha256": "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742",
+          "file_sha256_short": "ee72376f4f1a",
+          "pixel_sha256": "50b2d768bb0685ca54f556d3bc9e472736d2a92bfd3249c8d28150c95312fe4f",
+          "pixel_sha256_short": "50b2d768bb06",
+          "file_size_bytes": 1874469,
+          "width": 1315,
+          "height": 1315,
+          "dimensions": "1315x1315",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_570",
+            "lesion_id": 1085,
+            "smoke": false,
+            "drink": false,
+            "background_father": "POMERANIA",
+            "background_mother": "POMERANIA",
+            "age": 43,
+            "pesticide": true,
+            "gender": "MALE",
+            "skin_cancer_history": false,
+            "cancer_history": false,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "FACE",
+            "diameter_1": 15.0,
+            "diameter_2": 13.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "False",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_570_1085_429.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_570"
+        ],
+        "lesion_ids": [
+          1084,
+          1085
+        ],
+        "composite_lesion_keys": [
+          "PAT_570|1084",
+          "PAT_570|1085"
+        ],
+        "diagnostics": [
+          "SCC",
+          "BCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "EAR",
+          "FACE"
+        ],
+        "ages": [
+          43
+        ],
+        "splits": [
+          "test"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    },
+    {
+      "group_id": "D15",
+      "sha256": "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2",
+      "count": 2,
+      "files": [
+        "PAT_56_86_479.png",
+        "PAT_56_88_274.png"
+      ],
+      "verification": {
+        "byte_identical": true,
+        "pixel_identical": true,
+        "native_mode_arrays_equal": true,
+        "same_dimensions": true,
+        "same_mode": true,
+        "same_format": true,
+        "same_file_size": true,
+        "dimensions": [
+          "534x534"
+        ],
+        "modes": [
+          "RGBA"
+        ],
+        "formats": [
+          "PNG"
+        ],
+        "file_sizes_bytes": [
+          717802
+        ],
+        "file_sha256": [
+          "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2",
+          "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2"
+        ],
+        "pixel_sha256": [
+          "2960445922dca352adea93f4049784fccbeff247d0de4401fb906278b81c032a",
+          "2960445922dca352adea93f4049784fccbeff247d0de4401fb906278b81c032a"
+        ]
+      },
+      "records": [
+        {
+          "img_id": "PAT_56_86_479.png",
+          "patient_id": "PAT_56",
+          "lesion_id": 86,
+          "composite_lesion_key": "PAT_56|86",
+          "split": "train",
+          "file": "PAT_56_86_479.png",
+          "relative_path": "images/imgs_part_1/PAT_56_86_479.png",
+          "file_sha256": "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2",
+          "file_sha256_short": "f0d611660cc6",
+          "pixel_sha256": "2960445922dca352adea93f4049784fccbeff247d0de4401fb906278b81c032a",
+          "pixel_sha256_short": "2960445922dc",
+          "file_size_bytes": 717802,
+          "width": 534,
+          "height": 534,
+          "dimensions": "534x534",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_56",
+            "lesion_id": 86,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 70,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "ARM",
+            "diameter_1": 24.0,
+            "diameter_2": 20.0,
+            "diagnostic": "SCC",
+            "itch": "True",
+            "grew": "True",
+            "hurt": "True",
+            "changed": "False",
+            "bleed": "True",
+            "elevation": "False",
+            "img_id": "PAT_56_86_479.png",
+            "biopsed": true
+          }
+        },
+        {
+          "img_id": "PAT_56_88_274.png",
+          "patient_id": "PAT_56",
+          "lesion_id": 88,
+          "composite_lesion_key": "PAT_56|88",
+          "split": "train",
+          "file": "PAT_56_88_274.png",
+          "relative_path": "images/imgs_part_1/PAT_56_88_274.png",
+          "file_sha256": "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2",
+          "file_sha256_short": "f0d611660cc6",
+          "pixel_sha256": "2960445922dca352adea93f4049784fccbeff247d0de4401fb906278b81c032a",
+          "pixel_sha256_short": "2960445922dc",
+          "file_size_bytes": 717802,
+          "width": 534,
+          "height": 534,
+          "dimensions": "534x534",
+          "mode": "RGBA",
+          "format": "PNG",
+          "metadata": {
+            "patient_id": "PAT_56",
+            "lesion_id": 88,
+            "smoke": false,
+            "drink": false,
+            "background_father": "GERMANY",
+            "background_mother": "GERMANY",
+            "age": 70,
+            "pesticide": false,
+            "gender": "FEMALE",
+            "skin_cancer_history": false,
+            "cancer_history": true,
+            "has_piped_water": true,
+            "has_sewage_system": true,
+            "fitspatrick": 2.0,
+            "region": "NOSE",
+            "diameter_1": 11.0,
+            "diameter_2": 10.0,
+            "diagnostic": "BCC",
+            "itch": "True",
+            "grew": "UNK",
+            "hurt": "True",
+            "changed": "UNK",
+            "bleed": "True",
+            "elevation": "True",
+            "img_id": "PAT_56_88_274.png",
+            "biopsed": true
+          }
+        }
+      ],
+      "linkage": {
+        "same_patient": true,
+        "same_composite_lesion": false,
+        "patients": [
+          "PAT_56"
+        ],
+        "lesion_ids": [
+          86,
+          88
+        ],
+        "composite_lesion_keys": [
+          "PAT_56|86",
+          "PAT_56|88"
+        ],
+        "diagnostics": [
+          "SCC",
+          "BCC"
+        ],
+        "biopsed_values": [
+          true
+        ],
+        "regions": [
+          "ARM",
+          "NOSE"
+        ],
+        "ages": [
+          70
+        ],
+        "splits": [
+          "train"
+        ],
+        "all_images_assigned": true,
+        "cross_split": false,
+        "label_conflict": true,
+        "conflict_type": "same_patient_different_lesion_label_conflict"
+      },
+      "differing_clinical_fields": [
+        "diagnostic",
+        "region",
+        "diameter_1",
+        "diameter_2",
+        "grew",
+        "changed",
+        "elevation"
+      ],
+      "identical_clinical_fields": [
+        "biopsed",
+        "age",
+        "gender",
+        "fitspatrick",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "hurt",
+        "bleed",
+        "background_father",
+        "background_mother"
+      ],
+      "review": {
+        "priority": "high",
+        "action": "Manual source review of the image-to-lesion mapping and diagnostic label for both records. Do not delete or relabel automatically."
+      },
+      "plausible_data_level_cause": "The records have different lesion IDs, different diagnostic labels, and different region and/or diameter values, yet point to the same image bytes. This is compatible with an image-to-record linkage/export error or reuse of one image across lesion records; it does not prove either diagnosis is wrong."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "freeze_id": "3fe16d45474e5784",
+  "frozen_at": "2026-12-05T21:53:23.715033+00:00",
+  "validation_complete": true,
+  "test_used_for_selection": false,
+  "test_evaluation_started_at_freeze_time": false,
+  "protocol": "Architecture A primary: A-IMG, A-TAB-NN, A-TAB-RF, A-FUSION",
+  "test_limitation": "The project test split and the existing test_metrics.json were produced before this Architecture A work. Therefore the test split is not a fresh, never-before-observed holdout for this evaluation. No hyperparameter or model decision was selected using test results in this phase. The test results are reported descriptively as a replication check, not as independent evidence of superiority. Validation results are the primary basis for model comparison.",
+  "split_manifest": "experiments\\architecture_a\\manifests\\split_manifest.json",
+  "preprocessor": "experiments\\architecture_a\\artifacts\\preprocessor.pkl",
+  "file_hashes": {
+    "experiments\\architecture_a\\config_a.py": "b6bb9aaeb62d88cffcb71bfa4b302996648e97d65839171086d1ab7fc9ce9b2e",
+    "experiments\\architecture_a\\protocol_a.py": "e6ae485a59db0168682397ddec88431aa0f7e74b03c358711e7f588c9000f41f",
+    "experiments\\architecture_a\\artifacts_a.py": "38e7f6b6fbefea21f10e02dce8c9a309738cf6e78290f0b9a65bbf2e722b0b27",
+    "experiments\\architecture_a\\metrics_a.py": "5965b85e987b16157053e3ac03b8125a5a99f7bac17c14c1414647190060ea5b",
+    "experiments\\architecture_a\\evaluate_a.py": "47600f3df071e8903a15b019834ce3fd90102502104297ce0a84cd8053d3be8c",
+    "experiments\\architecture_a\\stats_a.py": "8dcec85e0afc0d385585c33517ef8201d431325515441c12cd8fd4c67f7b33e4",
+    "experiments\\architecture_a\\manifests\\split_manifest.json": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+    "experiments\\architecture_a\\artifacts\\preprocessor.pkl": "e05dc6eff4668f9518826be89a2982a83921818ab855ef2d3574a6b0405be710",
+    "experiments\\architecture_a\\manifests\\preprocessing_contract.json": "f9f38290a31d0527f575aa405b6eb588189c487ed820ec936bedc191b304a3b8",
+    "experiments\\architecture_a\\manifests\\artifact_manifest.json": "50d507d1fd309534f83432380cef2ba6e017dfd1b6dba7d664ffaa44d0d5c708",
+    "experiments\\architecture_a\\results\\compatibility_report.json": "3a7600a1412fc2f7bb3f8ef292ebe6fb59d3005577aeade6ded3e5731c33fa48",
+    "experiments\\architecture_a\\results\\validation_metrics.json": "e037b0e81f41c10c4bd466e3e7133b5d73a1bc4f6697a0355582017d79408e16",
+    "experiments\\architecture_a\\results\\validation_comparison.csv": "eb8056e3392233a5659831fd93cf1ea0a78a5b1e3cdb255ea31a05724a881300",
+    "experiments\\architecture_a\\results\\validation_statistics.json": "bb5e9b893558135ca49a80e6cb3824f5d26cd34610a11f34cbc12724bf8f44c9",
+    "experiments\\architecture_a\\results\\per_class_validation.json": "7eb0cae51326d67024fa549852057446acb1f99a781ff51312d6f3abcaa8946f",
+    "experiments\\architecture_a\\results\\confusion_matrices_validation.json": "3d0674249ebff80f213444abc522c8ab29f500f84b8c4cde3d8331a1f8abc5f0",
+    "experiments\\architecture_a\\results\\reproduction_validation.json": "e340e1c7e457ed9481623bd7c29ecf2055a2ce5ff99158c21a2ac030a330e66c",
+    "experiments\\architecture_a\\results\\predictions_validation.npz": "12dbc3a4af4c8750b67ce11a144a1d3e73bd7cf69ad502703bed2f310b7a8240"
+  }
+}

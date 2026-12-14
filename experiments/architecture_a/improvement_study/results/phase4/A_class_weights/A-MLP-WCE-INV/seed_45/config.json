@@ -1,0 +1,124 @@
+{
+  "experiment_id": "A-MLP-WCE-INV",
+  "workstream": "A_class_weights",
+  "tier": "primary",
+  "branch": "tabular",
+  "model": "A-TAB-MLP",
+  "seed": 45,
+  "comparator": "P4T-BASE-MLP",
+  "controlled_factor": "loss class weights",
+  "imbalance_strategy": "weighted CE, inverse frequency, normalised to mean sample weight 1, no clipping (max/min ratio 17.3)",
+  "loss": "CrossEntropyLoss(weight=w_inverse)",
+  "hyperparameters": {
+    "architecture": "TabularEncoder 33->32->64->6",
+    "activation": "ReLU",
+    "dropout": 0.2,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "epochs": 25,
+    "early_stopping": null,
+    "seed_function": "set_global_seed(seed)",
+    "class_weights": {
+      "ACK": 0.5285913528591353,
+      "BCC": 0.4560770156438027,
+      "MEL": 7.895833333333333,
+      "NEV": 1.559670781893004,
+      "SEK": 1.6844444444444446,
+      "SCC": 1.8047619047619046
+    }
+  },
+  "preprocessing": {
+    "strategy": "P0",
+    "builder": "phase3_preprocessing.build_cell('P0')",
+    "fit_on": "train",
+    "feature_count": 33,
+    "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+  },
+  "train_population": {
+    "name": "full_train",
+    "split": "train",
+    "n": 758
+  },
+  "validation_population": {
+    "name": "full_validation",
+    "split": "validation",
+    "n": 787,
+    "class_counts": {
+      "ACK": 258,
+      "BCC": 291,
+      "MEL": 17,
+      "NEV": 83,
+      "SEK": 73,
+      "SCC": 65
+    }
+  },
+  "test_access": false,
+  "design_matrix_sha256": "59b25c92fbd48c865a0211e1f49970879928bdaec94869692233e476f18ec0e8",
+  "design_manifest_sha256": "ca86b097148fb0f1ed476d104e0120dd2cad178e3a1008c09884c0370afc65f7",
+  "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+  "validation_selection_note": "Validation (787 rows) is used for model/epoch selection in Phase 4; validation metrics are therefore optimistic and are NOT an independent final evaluation. The test split has been observed in earlier development and is not an untouched holdout; it is not used here.",
+  "environment": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sklearn": "1.8.0",
+    "pandas": "3.0.2",
+    "torch_threads": 4,
+    "cuda_available": false
+  },
+  "created_at": "2026-12-06T21:55:09.122943+00:00",
+  "resolved_spec": {
+    "id": "A-MLP-WCE-INV",
+    "model": "A-TAB-MLP",
+    "oversample": false,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "output_dir": "C:\\Users\\HP\\Desktop\\projet2000\\experiments\\architecture_a\\improvement_study\\results\\phase4\\A_class_weights\\A-MLP-WCE-INV",
+    "phase3_exact": false,
+    "loss_kind": "weighted_ce",
+    "class_weights": {
+      "ACK": 0.5285913528591353,
+      "BCC": 0.4560770156438027,
+      "MEL": 7.895833333333333,
+      "NEV": 1.559670781893004,
+      "SEK": 1.6844444444444446,
+      "SCC": 1.8047619047619046
+    },
+    "weight_scheme": "inverse"
+  },
+  "trainer_hyperparameters": {
+    "architecture": "TabularEncoder",
+    "input_dim": 33,
+    "hidden_dim": 32,
+    "dropout": 0.2,
+    "embedding_dim": 64,
+    "output_dim": 6,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "epochs": 25,
+    "loss_kind": "weighted_ce",
+    "class_weights": {
+      "ACK": 0.5285913528591353,
+      "BCC": 0.4560770156438027,
+      "MEL": 7.895833333333333,
+      "NEV": 1.559670781893004,
+      "SEK": 1.6844444444444446,
+      "SCC": 1.8047619047619046
+    },
+    "gamma": null,
+    "alpha": null
+  },
+  "oversampling": null,
+  "p0_feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd",
+  "n_train_fit_rows": 758,
+  "n_val": 787
+}

@@ -1,0 +1,110 @@
+{
+  "split_summary": {
+    "train": {
+      "n_records": 758,
+      "n_patients": 458,
+      "n_lesions_composite": 637,
+      "n_lesion_ids_alone": 614,
+      "n_images": 758,
+      "class_counts": {
+        "ACK": 239,
+        "BCC": 277,
+        "MEL": 16,
+        "NEV": 81,
+        "SCC": 70,
+        "SEK": 75
+      },
+      "class_pcts": {
+        "ACK": 31.5303,
+        "BCC": 36.5435,
+        "MEL": 2.1108,
+        "NEV": 10.686,
+        "SCC": 9.2348,
+        "SEK": 9.8945
+      }
+    },
+    "validation": {
+      "n_records": 787,
+      "n_patients": 458,
+      "n_lesions_composite": 630,
+      "n_lesion_ids_alone": 603,
+      "n_images": 787,
+      "class_counts": {
+        "ACK": 258,
+        "BCC": 291,
+        "MEL": 17,
+        "NEV": 83,
+        "SCC": 65,
+        "SEK": 73
+      },
+      "class_pcts": {
+        "ACK": 32.7827,
+        "BCC": 36.9759,
+        "MEL": 2.1601,
+        "NEV": 10.5464,
+        "SCC": 8.2592,
+        "SEK": 9.2757
+      }
+    },
+    "test": {
+      "n_records": 753,
+      "n_patients": 457,
+      "n_lesions_composite": 624,
+      "n_lesion_ids_alone": 602,
+      "n_images": 753,
+      "class_counts": {
+        "ACK": 233,
+        "BCC": 277,
+        "MEL": 19,
+        "NEV": 80,
+        "SCC": 57,
+        "SEK": 87
+      },
+      "class_pcts": {
+        "ACK": 30.9429,
+        "BCC": 36.7862,
+        "MEL": 2.5232,
+        "NEV": 10.6242,
+        "SCC": 7.5697,
+        "SEK": 11.5538
+      }
+    }
+  },
+  "leakage": {
+    "patient_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "composite_lesion_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "image_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "lesion_id_alone_overlap_INVALID_KEY": {
+      "train_validation": 68,
+      "train_test": 61,
+      "validation_test": 49,
+      "note": "lesion_id alone is not globally unique; this overlap is expected and is why composite key must be used."
+    }
+  },
+  "manifest_check": {
+    "manifest_exists": true,
+    "train_indices_match": true,
+    "validation_indices_match": true,
+    "test_indices_match": true,
+    "sizes": {
+      "train": 758,
+      "validation": 787,
+      "test": 753
+    }
+  },
+  "zero_patient_leakage": true,
+  "zero_composite_lesion_leakage": true,
+  "zero_image_leakage": true
+}

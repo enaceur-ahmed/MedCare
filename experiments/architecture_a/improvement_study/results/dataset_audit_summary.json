@@ -1,0 +1,479 @@
+{
+  "audit_scope": "Phase 0/1 read-only dataset quality audit. No training, no SMOTE, no preprocessing changes, no checkpoint changes.",
+  "metadata_path": "C:\\Users\\HP\\Desktop\\projet2000\\metadata.csv",
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "n_rows": 2298,
+  "n_columns": 26,
+  "columns": [
+    "patient_id",
+    "lesion_id",
+    "smoke",
+    "drink",
+    "background_father",
+    "background_mother",
+    "age",
+    "pesticide",
+    "gender",
+    "skin_cancer_history",
+    "cancer_history",
+    "has_piped_water",
+    "has_sewage_system",
+    "fitspatrick",
+    "region",
+    "diameter_1",
+    "diameter_2",
+    "diagnostic",
+    "itch",
+    "grew",
+    "hurt",
+    "changed",
+    "bleed",
+    "elevation",
+    "img_id",
+    "biopsed"
+  ],
+  "identifiers": {
+    "unique_img_id": 2298,
+    "unique_patient_id": 1373,
+    "unique_lesion_id_global": 1641,
+    "unique_patient_lesion_composite": 1891,
+    "lesion_ids_reused_across_patients": 250,
+    "reused_lesion_id_examples": {
+      "17": 2,
+      "31": 2,
+      "53": 2,
+      "82": 2,
+      "85": 2,
+      "86": 2,
+      "97": 2,
+      "107": 2,
+      "110": 2,
+      "111": 2
+    },
+    "correct_lesion_key": "patient_id + lesion_id",
+    "duplicate_full_rows": 0,
+    "duplicate_img_id_rows": 0,
+    "duplicate_patient_lesion_img_rows": 0,
+    "duplicate_patient_img_rows": 0
+  },
+  "images_per_patient": {
+    "min": 1,
+    "max": 10,
+    "mean": 1.673707,
+    "patients_with_gt1_image": 544
+  },
+  "lesions_per_patient": {
+    "min": 1,
+    "max": 8,
+    "mean": 1.377276,
+    "patients_with_gt1_lesion": 355
+  },
+  "images_per_lesion_composite": {
+    "min": 1,
+    "max": 6,
+    "mean": 1.21523,
+    "lesions_with_gt1_image": 361
+  },
+  "image_correspondence": {
+    "metadata_records": 2298,
+    "resolved_image_paths": 2298,
+    "missing_image_paths": 0,
+    "missing_image_examples": [],
+    "image_file_count": 2301,
+    "orphan_image_files": 3,
+    "orphan_image_examples": [
+      "imgs_part_1.zip",
+      "imgs_part_2.zip",
+      "imgs_part_3.zip"
+    ],
+    "metadata_img_ids_missing_file": 0,
+    "image_extension_counts": {
+      ".png": 2298
+    },
+    "image_total_bytes": 7198930432,
+    "artifact_manifest_image_check": {
+      "artifact_manifest_exists": true,
+      "expected_image_file_count": 2301,
+      "expected_image_total_bytes": 7198930432,
+      "image_file_count_matches": true,
+      "image_total_bytes_matches": true
+    },
+    "exact_duplicate_group_count": 15,
+    "exact_duplicate_file_count": 30,
+    "duplicate_group_summary": {
+      "duplicate_group_count": 15,
+      "duplicate_file_count": 30,
+      "groups_same_patient": 15,
+      "groups_cross_patient": 0,
+      "groups_with_label_conflict": 12,
+      "groups_cross_split": 0,
+      "note": "Exact byte-level duplicates. All groups here are within one patient; no duplicate group crosses splits in the frozen split."
+    }
+  },
+  "class_distribution": [
+    {
+      "class": "ACK",
+      "count": 730,
+      "percent": 31.7668,
+      "ratio_vs_majority": 1.1575,
+      "ratio_vs_minority": 14.0385
+    },
+    {
+      "class": "BCC",
+      "count": 845,
+      "percent": 36.7711,
+      "ratio_vs_majority": 1.0,
+      "ratio_vs_minority": 16.25
+    },
+    {
+      "class": "MEL",
+      "count": 52,
+      "percent": 2.2628,
+      "ratio_vs_majority": 16.25,
+      "ratio_vs_minority": 1.0
+    },
+    {
+      "class": "NEV",
+      "count": 244,
+      "percent": 10.6179,
+      "ratio_vs_majority": 3.4631,
+      "ratio_vs_minority": 4.6923
+    },
+    {
+      "class": "SCC",
+      "count": 192,
+      "percent": 8.3551,
+      "ratio_vs_majority": 4.401,
+      "ratio_vs_minority": 3.6923
+    },
+    {
+      "class": "SEK",
+      "count": 235,
+      "percent": 10.2263,
+      "ratio_vs_majority": 3.5957,
+      "ratio_vs_minority": 4.5192
+    }
+  ],
+  "missingness_804_pattern": {
+    "columns_with_exactly_804_missing": [
+      "cancer_history",
+      "diameter_1",
+      "diameter_2",
+      "drink",
+      "fitspatrick",
+      "gender",
+      "has_piped_water",
+      "has_sewage_system",
+      "pesticide",
+      "skin_cancer_history",
+      "smoke"
+    ],
+    "column_count": 11,
+    "rows_all_missing": 804,
+    "rows_any_missing": 804,
+    "same_row_pattern": true,
+    "by_diagnostic": {
+      "ACK": 447,
+      "NEV": 169,
+      "SEK": 188
+    },
+    "by_biopsed": {
+      "False": 804
+    },
+    "age_missing": 0,
+    "region_missing": 0,
+    "background_father_missing": 804,
+    "background_mother_missing": 804,
+    "class_share_of_pattern": {
+      "ACK": 55.597,
+      "NEV": 21.0199,
+      "SEK": 23.3831
+    }
+  },
+  "claimed_13_field_check": {
+    "claimed_columns": [
+      "background_father",
+      "background_mother",
+      "age",
+      "pesticide",
+      "gender",
+      "skin_cancer_history",
+      "cancer_history",
+      "has_piped_water",
+      "has_sewage_system",
+      "fitspatrick",
+      "region",
+      "diameter_1",
+      "diameter_2"
+    ],
+    "rows_missing_all_claimed": 0,
+    "per_column_missing": {
+      "background_father": 818,
+      "background_mother": 822,
+      "age": 0,
+      "pesticide": 804,
+      "gender": 804,
+      "skin_cancer_history": 804,
+      "cancer_history": 804,
+      "has_piped_water": 804,
+      "has_sewage_system": 804,
+      "fitspatrick": 804,
+      "region": 0,
+      "diameter_1": 804,
+      "diameter_2": 804
+    },
+    "note": "The actual repeated pattern is 11 columns with exactly 804 blank/NaN; background_father/mother have 818/822 blank/NaN plus 95/84 literal UNK; age/region have 0 blank/NaN and 0 UNK."
+  },
+  "missingness_by_patient": {
+    "patients_total": 1373,
+    "patients_with_any_pattern_missing": 579,
+    "patients_all_records_pattern_missing": 579,
+    "patients_mixed_pattern_missing": 0
+  },
+  "unknown_tokens": {
+    "cells_with_unknown_token": 1001,
+    "columns_with_unknown_token": [
+      "background_father",
+      "background_mother",
+      "itch",
+      "grew",
+      "hurt",
+      "changed",
+      "bleed",
+      "elevation"
+    ],
+    "rows_with_any_unknown_token": 484,
+    "patients_with_any_unknown_token": 364,
+    "by_column": {
+      "background_father": 95,
+      "background_mother": 84,
+      "itch": 6,
+      "grew": 402,
+      "hurt": 10,
+      "changed": 396,
+      "bleed": 6,
+      "elevation": 2
+    },
+    "by_class": {
+      "ACK": {
+        "background_father": 19,
+        "background_mother": 12,
+        "itch": 2,
+        "grew": 6,
+        "hurt": 1,
+        "changed": 2
+      },
+      "BCC": {
+        "background_father": 42,
+        "background_mother": 39,
+        "grew": 266,
+        "hurt": 3,
+        "changed": 266,
+        "bleed": 5
+      },
+      "MEL": {
+        "background_father": 5,
+        "background_mother": 5,
+        "grew": 11,
+        "changed": 9,
+        "elevation": 1
+      },
+      "NEV": {
+        "background_father": 11,
+        "background_mother": 11,
+        "itch": 1,
+        "grew": 36,
+        "hurt": 5,
+        "changed": 36,
+        "bleed": 1,
+        "elevation": 1
+      },
+      "SCC": {
+        "background_father": 13,
+        "background_mother": 12,
+        "itch": 3,
+        "grew": 75,
+        "hurt": 1,
+        "changed": 75
+      },
+      "SEK": {
+        "background_father": 5,
+        "background_mother": 5,
+        "grew": 8,
+        "changed": 8
+      }
+    },
+    "note": "Literal UNK is semantically unknown but is not blank/NaN. Current src/data.py _to_bool maps UNK to None and then imputes it; raw missingness therefore understates effective missingness."
+  },
+  "biopsy_target_association": {
+    "table": {
+      "False": {
+        "ACK": 552,
+        "BCC": 0,
+        "MEL": 0,
+        "NEV": 184,
+        "SCC": 0,
+        "SEK": 220
+      },
+      "True": {
+        "ACK": 178,
+        "BCC": 845,
+        "MEL": 52,
+        "NEV": 60,
+        "SCC": 192,
+        "SEK": 15
+      }
+    },
+    "chi2": 1499.9401662195305,
+    "p_value": 0.0,
+    "cramers_v": 0.8079080869950477,
+    "dof": 5,
+    "mutual_info": 0.4190204132043494,
+    "biopsed_vs_pattern_missing": {
+      "table": {
+        "False": {
+          "0": 152,
+          "1": 804
+        },
+        "True": {
+          "0": 1342,
+          "1": 0
+        }
+      },
+      "chi2": 1732.3061225243816,
+      "p_value": 0.0,
+      "cramers_v": 0.8682350379753966,
+      "dof": 1
+    }
+  },
+  "split_integrity": {
+    "split_summary": {
+      "train": {
+        "n_records": 758,
+        "n_patients": 458,
+        "n_lesions_composite": 637,
+        "n_lesion_ids_alone": 614,
+        "n_images": 758,
+        "class_counts": {
+          "ACK": 239,
+          "BCC": 277,
+          "MEL": 16,
+          "NEV": 81,
+          "SCC": 70,
+          "SEK": 75
+        },
+        "class_pcts": {
+          "ACK": 31.5303,
+          "BCC": 36.5435,
+          "MEL": 2.1108,
+          "NEV": 10.686,
+          "SCC": 9.2348,
+          "SEK": 9.8945
+        }
+      },
+      "validation": {
+        "n_records": 787,
+        "n_patients": 458,
+        "n_lesions_composite": 630,
+        "n_lesion_ids_alone": 603,
+        "n_images": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SCC": 65,
+          "SEK": 73
+        },
+        "class_pcts": {
+          "ACK": 32.7827,
+          "BCC": 36.9759,
+          "MEL": 2.1601,
+          "NEV": 10.5464,
+          "SCC": 8.2592,
+          "SEK": 9.2757
+        }
+      },
+      "test": {
+        "n_records": 753,
+        "n_patients": 457,
+        "n_lesions_composite": 624,
+        "n_lesion_ids_alone": 602,
+        "n_images": 753,
+        "class_counts": {
+          "ACK": 233,
+          "BCC": 277,
+          "MEL": 19,
+          "NEV": 80,
+          "SCC": 57,
+          "SEK": 87
+        },
+        "class_pcts": {
+          "ACK": 30.9429,
+          "BCC": 36.7862,
+          "MEL": 2.5232,
+          "NEV": 10.6242,
+          "SCC": 7.5697,
+          "SEK": 11.5538
+        }
+      }
+    },
+    "leakage": {
+      "patient_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      },
+      "composite_lesion_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      },
+      "image_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+      },
+      "lesion_id_alone_overlap_INVALID_KEY": {
+        "train_validation": 68,
+        "train_test": 61,
+        "validation_test": 49,
+        "note": "lesion_id alone is not globally unique; this overlap is expected and is why composite key must be used."
+      }
+    },
+    "manifest_check": {
+      "manifest_exists": true,
+      "train_indices_match": true,
+      "validation_indices_match": true,
+      "test_indices_match": true,
+      "sizes": {
+        "train": 758,
+        "validation": 787,
+        "test": 753
+      }
+    },
+    "zero_patient_leakage": true,
+    "zero_composite_lesion_leakage": true,
+    "zero_image_leakage": true
+  },
+  "original_preservation": {
+    "manifest_exists": true,
+    "checked_at": "2026-12-06T17:27:18.455746+00:00",
+    "checked_file_count": 31,
+    "changed": [],
+    "missing": [],
+    "extra_files_outside_manifest": [],
+    "image_file_count": 2301,
+    "image_total_bytes": 7198930432,
+    "image_file_count_matches_manifest": true,
+    "image_total_bytes_matches_manifest": true,
+    "ok": true
+  },
+  "feature_inventory_note": "See results/feature_type_inventory.csv",
+  "smote_recommendation": {
+    "standard_smote": "NOT RECOMMENDED for the current tabular feature set. Most model-used inputs are binary/categorical/ordinal/missingness-prone; standard SMOTE interpolation can create impossible feature values.",
+    "smotenc": "CONDITIONALLY POSSIBLE only for tabular-only experiments after leakage-safe train-only imputation/encoding and with true categorical indices. Not valid for images or arbitrary image+tabular paired synthesis. MEL train n=16 is very small; k_neighbors must be <=15 and synthetic quality is questionable.",
+    "random_oversampler": "SAFER simple baseline than SMOTE for mixed/missingness-heavy tabular data because it duplicates real training rows only. Still train-only; may increase overfitting and adds no new clinical information.",
+    "preferred_first_line": "Class weights/balanced loss + leakage-safe missingness handling + Balanced Accuracy/Macro-F1/MEL-SCC recall. Use RandomOverSampler as comparison; SMOTENC only as a constrained tabular experiment."
+  }
+}

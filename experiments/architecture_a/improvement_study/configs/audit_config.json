@@ -1,0 +1,22 @@
+{
+  "study": "Architecture A improvement study",
+  "phase": "Phase 0/1 read-only audit",
+  "seed": 42,
+  "metadata_path": "metadata.csv",
+  "image_root": "images",
+  "split": "existing src.data.patient_level_split (train/validation/test)",
+  "lesion_key": "patient_id + lesion_id",
+  "training": false,
+  "smote": false,
+  "preprocessing_changes": false,
+  "checkpoint_changes": false,
+  "outputs_root": "experiments/architecture_a/improvement_study",
+  "figures": [
+    "figures/class_distribution.png",
+    "figures/split_class_distribution.png",
+    "figures/missingness_by_class_heatmap.png",
+    "figures/missingness_by_biopsed.png",
+    "figures/unknown_by_class_heatmap.png"
+  ],
+  "notes": "Audit only. No model was trained, no resampling applied, no original artifact modified."
+}

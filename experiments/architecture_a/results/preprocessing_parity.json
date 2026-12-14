@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-05T22:02:36.165415+00:00",
+  "splits": {
+    "train": {
+      "rows": 758,
+      "features": 33,
+      "max_abs_diff": 0.0,
+      "feature_names_match": true
+    },
+    "validation": {
+      "rows": 787,
+      "features": 33,
+      "max_abs_diff": 0.0,
+      "feature_names_match": true
+    },
+    "test": {
+      "rows": 753,
+      "features": 33,
+      "max_abs_diff": 0.0,
+      "feature_names_match": true
+    }
+  },
+  "feature_count_expected": 33,
+  "feature_count_ok": true,
+  "split_manifest_hash_ok": true,
+  "ok": true
+}

@@ -1,0 +1,118 @@
+{
+  "experiment_id": "C-MLP-ROS",
+  "workstream": "C_oversampling",
+  "tier": "primary",
+  "branch": "tabular",
+  "model": "A-TAB-MLP",
+  "seed": 44,
+  "comparator": "P4T-BASE-MLP",
+  "controlled_factor": "training-row resampling",
+  "imbalance_strategy": "RandomOverSampler(sampling_strategy='not majority', random_state=seed) on transformed TRAIN rows only",
+  "loss": "CrossEntropyLoss",
+  "hyperparameters": {
+    "architecture": "TabularEncoder 33->32->64->6",
+    "activation": "ReLU",
+    "dropout": 0.2,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "epochs": 25,
+    "early_stopping": null,
+    "seed_function": "set_global_seed(seed)",
+    "class_weights": null,
+    "oversampling": "not_majority",
+    "train_rows_after": 1662,
+    "note": "25 epochs over 1662 rows = 2.19x more optimizer steps than baseline"
+  },
+  "preprocessing": {
+    "strategy": "P0",
+    "builder": "phase3_preprocessing.build_cell('P0')",
+    "fit_on": "train",
+    "feature_count": 33,
+    "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+  },
+  "train_population": {
+    "name": "full_train",
+    "split": "train",
+    "n": 758
+  },
+  "validation_population": {
+    "name": "full_validation",
+    "split": "validation",
+    "n": 787,
+    "class_counts": {
+      "ACK": 258,
+      "BCC": 291,
+      "MEL": 17,
+      "NEV": 83,
+      "SEK": 73,
+      "SCC": 65
+    }
+  },
+  "test_access": false,
+  "design_matrix_sha256": "59b25c92fbd48c865a0211e1f49970879928bdaec94869692233e476f18ec0e8",
+  "design_manifest_sha256": "ca86b097148fb0f1ed476d104e0120dd2cad178e3a1008c09884c0370afc65f7",
+  "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+  "validation_selection_note": "Validation (787 rows) is used for model/epoch selection in Phase 4; validation metrics are therefore optimistic and are NOT an independent final evaluation. The test split has been observed in earlier development and is not an untouched holdout; it is not used here.",
+  "environment": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sklearn": "1.8.0",
+    "pandas": "3.0.2",
+    "torch_threads": 4,
+    "cuda_available": false
+  },
+  "created_at": "2026-12-06T21:57:00.568892+00:00",
+  "resolved_spec": {
+    "id": "C-MLP-ROS",
+    "model": "A-TAB-MLP",
+    "oversample": true,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "output_dir": "C:\\Users\\HP\\Desktop\\projet2000\\experiments\\architecture_a\\improvement_study\\results\\phase4\\C_oversampling\\C-MLP-ROS",
+    "phase3_exact": false,
+    "loss_kind": "ce",
+    "class_weights": null
+  },
+  "trainer_hyperparameters": {
+    "architecture": "TabularEncoder",
+    "input_dim": 33,
+    "hidden_dim": 32,
+    "dropout": 0.2,
+    "embedding_dim": 64,
+    "output_dim": 6,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 8,
+    "epochs": 25,
+    "loss_kind": "ce",
+    "class_weights": null,
+    "gamma": null,
+    "alpha": null
+  },
+  "oversampling": {
+    "rows_before": 758,
+    "rows_after": 1662,
+    "class_counts_after": {
+      "ACK": 277,
+      "BCC": 277,
+      "MEL": 277,
+      "NEV": 277,
+      "SEK": 277,
+      "SCC": 277
+    },
+    "positions_sha256": "8f86bc73574becb9bc3a9b7fd8cb10e2a5f7e9a0d0557acc8f04c94957a282cc",
+    "implementation": "phase4_design_lib.random_oversample_indices"
+  },
+  "p0_feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd",
+  "n_train_fit_rows": 1662,
+  "n_val": 787
+}

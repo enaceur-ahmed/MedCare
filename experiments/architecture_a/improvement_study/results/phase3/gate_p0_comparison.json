@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-06T19:57:16.545742+00:00",
+  "gate_status": "PASS",
+  "gate_pass": true,
+  "gate_reason": "RF validation macro-F1 matches/explained within tolerance and preprocessing/feature checks passed.",
+  "reference": {
+    "validation_accuracy": 0.7115628970775095,
+    "validation_macro_f1": 0.5764312437151998,
+    "validation_weighted_f1": 0.6869118878914833,
+    "source": "results/metrics.json#experiments.tabular"
+  },
+  "gate_rf": {
+    "accuracy": 0.7115628970775095,
+    "macro_f1": 0.5764312437151998,
+    "weighted_f1": 0.6869118878914833,
+    "balanced_accuracy": 0.5541601632402108,
+    "mel_recall": 0.29411764705882354,
+    "scc_recall": 0.046153846153846156
+  },
+  "gate_mlp": {
+    "accuracy": 0.7064803049555273,
+    "macro_f1": 0.6017765252183638,
+    "weighted_f1": 0.6969970295096959,
+    "balanced_accuracy": 0.5704949056810181,
+    "mel_recall": 0.35294117647058826,
+    "scc_recall": 0.15384615384615385
+  },
+  "rf_delta_vs_reference": {
+    "accuracy_diff": 0.0,
+    "macro_f1_diff": 0.0,
+    "weighted_f1_diff": 0.0
+  },
+  "rf_macro_f1_abs_diff": 0.0,
+  "tolerance_macro_f1": 0.002,
+  "within_tolerance": true,
+  "exact_match": true,
+  "test_evaluated": false,
+  "notes": [
+    "Only validation metrics were computed. Test split was not evaluated.",
+    "P0 gate only. No other Phase 3 experiment was run.",
+    "MLP has no saved historical standalone reference in existing results; this run establishes the gate baseline."
+  ]
+}

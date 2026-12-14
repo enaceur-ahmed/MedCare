@@ -1,0 +1,196 @@
+{
+  "smoke": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "drink": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "background_father": {
+    "n_unique": 13,
+    "values": [
+      "AUSTRIA",
+      "BRASIL",
+      "BRAZIL",
+      "CZECH",
+      "GERMANY",
+      "ISRAEL",
+      "ITALY",
+      "NETHERLANDS",
+      "POLAND",
+      "POMERANIA",
+      "PORTUGAL",
+      "SPAIN",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "background_mother": {
+    "n_unique": 11,
+    "values": [
+      "BRAZIL",
+      "FRANCE",
+      "GERMANY",
+      "ITALY",
+      "NETHERLANDS",
+      "NORWAY",
+      "POLAND",
+      "POMERANIA",
+      "PORTUGAL",
+      "SPAIN",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "pesticide": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "gender": {
+    "n_unique": 2,
+    "values": [
+      "FEMALE",
+      "MALE"
+    ],
+    "truncated": false
+  },
+  "skin_cancer_history": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "cancer_history": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "has_piped_water": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "has_sewage_system": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  },
+  "fitspatrick": {
+    "n_unique": 6,
+    "values": [
+      "1.0",
+      "2.0",
+      "3.0",
+      "4.0",
+      "5.0",
+      "6.0"
+    ],
+    "truncated": false
+  },
+  "region": {
+    "n_unique": 14,
+    "values": [
+      "ABDOMEN",
+      "ARM",
+      "BACK",
+      "CHEST",
+      "EAR",
+      "FACE",
+      "FOOT",
+      "FOREARM",
+      "HAND",
+      "LIP",
+      "NECK",
+      "NOSE",
+      "SCALP",
+      "THIGH"
+    ],
+    "truncated": false
+  },
+  "itch": {
+    "n_unique": 3,
+    "values": [
+      "False",
+      "True",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "grew": {
+    "n_unique": 3,
+    "values": [
+      "False",
+      "True",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "hurt": {
+    "n_unique": 3,
+    "values": [
+      "False",
+      "True",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "changed": {
+    "n_unique": 3,
+    "values": [
+      "False",
+      "True",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "bleed": {
+    "n_unique": 3,
+    "values": [
+      "False",
+      "True",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "elevation": {
+    "n_unique": 3,
+    "values": [
+      "False",
+      "True",
+      "UNK"
+    ],
+    "truncated": false
+  },
+  "biopsed": {
+    "n_unique": 2,
+    "values": [
+      "False",
+      "True"
+    ],
+    "truncated": false
+  }
+}

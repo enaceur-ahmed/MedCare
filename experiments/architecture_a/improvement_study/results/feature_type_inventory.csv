@@ -1,0 +1,27 @@
+column,role,type,used_by_current_tabular_model,smote_eligible,must_never_be_predictive,notes
+patient_id,identifier,string_id,False,False,True,Patient grouping/split key. Never a model or SMOTE feature.
+lesion_id,identifier,string_id,False,False,True,Not globally unique; correct lesion key is patient_id + lesion_id. Never a model or SMOTE feature.
+img_id,identifier,string_id,False,False,True,Image identifier. Never a model or SMOTE feature.
+diagnostic,target,categorical_nominal,False,False,True,Target label. Never an input feature.
+age,clinical_feature,numeric_continuous,True,numeric_with_caution,False,Continuous years. No missing values in this dataset. Current pipeline median-imputes and scales.
+diameter_1,clinical_feature,numeric_continuous,True,numeric_with_caution,False,Continuous mm measurement. 804 missing in the shared pattern.
+diameter_2,clinical_feature,numeric_continuous,True,numeric_with_caution,False,Continuous mm measurement. 804 missing in the shared pattern.
+fitspatrick,clinical_feature,ordinal_integer,True,ordinal_caution,False,Fitzpatrick skin type 1-6 ordered. Current pipeline treats as numeric; SMOTE interpolation can create invalid/non-integer values.
+smoke,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+drink,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+pesticide,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+has_piped_water,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+has_sewage_system,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+skin_cancer_history,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+cancer_history,clinical_feature,binary,True,categorical_not_continuous,False,Binary; 804 missing in shared pattern.
+itch,clinical_feature,binary,True,categorical_not_continuous,False,"Symptom flag; raw blank missingness 0, but literal UNK occurs and current src/data.py maps it to None before imputation. Not a clean binary variable."
+grew,clinical_feature,binary,True,categorical_not_continuous,False,"Symptom flag; raw blank missingness 0, but literal UNK occurs and current src/data.py maps it to None before imputation. Not a clean binary variable."
+hurt,clinical_feature,binary,True,categorical_not_continuous,False,"Symptom flag; raw blank missingness 0, but literal UNK occurs and current src/data.py maps it to None before imputation. Not a clean binary variable."
+changed,clinical_feature,binary,True,categorical_not_continuous,False,"Symptom flag; raw blank missingness 0, but literal UNK occurs and current src/data.py maps it to None before imputation. Not a clean binary variable."
+bleed,clinical_feature,binary,True,categorical_not_continuous,False,"Symptom flag; raw blank missingness 0, but literal UNK occurs and current src/data.py maps it to None before imputation. Not a clean binary variable."
+elevation,clinical_feature,binary,True,categorical_not_continuous,False,"Symptom flag; raw blank missingness 0, but literal UNK occurs and current src/data.py maps it to None before imputation. Not a clean binary variable."
+gender,clinical_feature,categorical_nominal,True,categorical_nominal,False,FEMALE/MALE; 804 missing. Current pipeline one-hot encodes.
+region,clinical_feature,categorical_nominal,True,categorical_nominal,False,14 body-region categories; current pipeline one-hot encodes.
+biopsed,workflow_metadata,binary,False,False,True,Not used by current model. Strongly tied to missingness and class workflow; using it risks target/workflow leakage.
+background_father,metadata_not_in_current_model,categorical_nominal_high_cardinality,False,False,False,High-cardinality background field; 818 blank/NaN plus 95 literal UNK. Not used by current model; not appropriate for SMOTE.
+background_mother,metadata_not_in_current_model,categorical_nominal_high_cardinality,False,False,False,High-cardinality background field; 822 blank/NaN plus 84 literal UNK. Not used by current model; not appropriate for SMOTE.

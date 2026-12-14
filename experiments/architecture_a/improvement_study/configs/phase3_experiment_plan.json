@@ -1,0 +1,621 @@
+{
+  "study": "Architecture A improvement study",
+  "phase": "Phase 3",
+  "title": "Tabular Branch Improvement Study - Experiment Design (Revised)",
+  "status": "design_only_revised",
+  "generated_at": "2026-12-06",
+  "revision": "Mandatory pre-execution corrections incorporated: missingness-indicator sensitivity framing, baseline reproducibility gate, test-set protection, explicit UNK handling, feature-order/dimension artifacts, CPU-only/resource constraints.",
+  "approval_required_before_execution": true,
+  "approval_required_before_p0_gate": true,
+  "training_performed": false,
+  "evaluation_performed": false,
+  "resampling_performed": false,
+  "original_files_modified": false,
+  "constraints": {
+    "no_training": true,
+    "no_model_evaluation": true,
+    "no_smote": true,
+    "no_smotenc": true,
+    "no_random_oversampler": true,
+    "no_class_weighting": true,
+    "no_focal_loss": true,
+    "no_calibration_training": true,
+    "no_test_set_tuning": true,
+    "no_test_inspection_during_iteration": true,
+    "no_preprocessing_changes_to_original_source": true,
+    "no_checkpoint_changes": true,
+    "no_image_loading_in_tabular_study": true,
+    "new_files_only_under": "experiments/architecture_a/improvement_study/"
+  },
+  "source_artifacts": {
+    "metadata_path": "metadata.csv",
+    "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "split_manifest_path": "experiments/architecture_a/manifests/split_manifest.json",
+    "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+    "lesion_key": "patient_id + lesion_id",
+    "class_names": [
+      "ACK",
+      "BCC",
+      "MEL",
+      "NEV",
+      "SEK",
+      "SCC"
+    ],
+    "class_to_index": {
+      "ACK": 0,
+      "BCC": 1,
+      "MEL": 2,
+      "NEV": 3,
+      "SEK": 4,
+      "SCC": 5
+    },
+    "split_method": "existing src.data.patient_level_split, frozen in split_manifest.json",
+    "split_seed": 42,
+    "split_integrity": {
+      "patient_level": true,
+      "patient_overlap_train_validation": 0,
+      "patient_overlap_train_test": 0,
+      "patient_overlap_validation_test": 0,
+      "composite_lesion_overlap_train_validation": 0,
+      "composite_lesion_overlap_train_test": 0,
+      "composite_lesion_overlap_validation_test": 0,
+      "image_overlap_train_validation": 0,
+      "image_overlap_train_test": 0,
+      "image_overlap_validation_test": 0
+    }
+  },
+  "populations": {
+    "full": {
+      "name": "Full population",
+      "n_records": 2298,
+      "split_sizes": {
+        "train": 758,
+        "validation": 787,
+        "test": 753
+      },
+      "patient_counts": {
+        "train": 458,
+        "validation": 458,
+        "test": 457
+      },
+      "class_counts": {
+        "ACK": 730,
+        "BCC": 845,
+        "MEL": 52,
+        "NEV": 244,
+        "SEK": 235,
+        "SCC": 192
+      },
+      "shared_pattern_rows": 804,
+      "rows_with_any_blank_or_unk": 1308,
+      "rows_with_any_unk": 484
+    },
+    "complete_case_shared_pattern_excluded": {
+      "name": "Shared-pattern-excluded population (complete-case by 804 pattern; not strict complete-case across all columns)",
+      "n_records": 1494,
+      "split_sizes": {
+        "train": 486,
+        "validation": 514,
+        "test": 494
+      },
+      "patient_counts": {
+        "train": 261,
+        "validation": 266,
+        "test": 267
+      },
+      "class_counts": {
+        "ACK": 283,
+        "BCC": 845,
+        "MEL": 52,
+        "NEV": 75,
+        "SEK": 47,
+        "SCC": 192
+      },
+      "rows_removed": 804,
+      "rows_with_any_residual_blank_or_unk": 504,
+      "residual_missing_unk": {
+        "background_father": {
+          "blank": 14,
+          "unk": 95
+        },
+        "background_mother": {
+          "blank": 18,
+          "unk": 84
+        },
+        "itch": {
+          "blank": 0,
+          "unk": 6
+        },
+        "grew": {
+          "blank": 0,
+          "unk": 402
+        },
+        "hurt": {
+          "blank": 0,
+          "unk": 10
+        },
+        "changed": {
+          "blank": 0,
+          "unk": 396
+        },
+        "bleed": {
+          "blank": 0,
+          "unk": 6
+        },
+        "elevation": {
+          "blank": 0,
+          "unk": 2
+        }
+      }
+    }
+  },
+  "population_comparison_rule": {
+    "separate_reporting_tables": true,
+    "direct_metric_comparison_allowed": false,
+    "reason": "Shared-pattern-excluded removes all 804 non-biopsied pattern rows and changes class composition; it is not the same population as the full dataset."
+  },
+  "feature_sets": {
+    "primary_core_current": {
+      "raw_feature_count": 19,
+      "raw_features_ordered": [
+        "age",
+        "diameter_1",
+        "diameter_2",
+        "smoke",
+        "drink",
+        "pesticide",
+        "has_piped_water",
+        "has_sewage_system",
+        "skin_cancer_history",
+        "cancer_history",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "fitspatrick",
+        "gender",
+        "region"
+      ],
+      "excluded": [
+        "patient_id",
+        "lesion_id",
+        "img_id",
+        "diagnostic",
+        "biopsed",
+        "background_father",
+        "background_mother"
+      ],
+      "expected_baseline_encoded_width_frozen_train": 33,
+      "encoded_width_note": "Width/order must be recomputed train-only for each strategy and saved as a sidecar."
+    },
+    "background_sensitivity": {
+      "raw_feature_count": 21,
+      "adds": [
+        "background_father",
+        "background_mother"
+      ],
+      "primary_experiment": false,
+      "handling": "Explicit MISSING/UNK levels or indicators with train-only rare-level grouping; no target encoding."
+    }
+  },
+  "never_predictive": [
+    "patient_id",
+    "lesion_id",
+    "img_id",
+    "diagnostic",
+    "biopsed"
+  ],
+  "missingness_facts": {
+    "pattern_804_columns": [
+      "cancer_history",
+      "diameter_1",
+      "diameter_2",
+      "drink",
+      "fitspatrick",
+      "gender",
+      "has_piped_water",
+      "has_sewage_system",
+      "pesticide",
+      "skin_cancer_history",
+      "smoke"
+    ],
+    "pattern_804_row_count": 804,
+    "pattern_804_all_biopsed_false": true,
+    "pattern_804_class_counts": {
+      "ACK": 447,
+      "NEV": 169,
+      "SEK": 188
+    },
+    "pattern_804_cramers_v": 0.7050973662834612,
+    "pattern_804_mutual_info": 0.318577,
+    "biopsed_cramers_v": 0.8079080869950477,
+    "biopsed_mutual_info": 0.4190204132043494,
+    "miss_pattern_804_flag": "STRONG_WORKFLOW_LABEL_ASSOCIATED_PROXY",
+    "miss_pattern_804_warning": "Encodes the 804-row non-biopsied missing-metadata cluster (ACK/NEV/SEK only). Not a neutral clinical measurement; indicator gains may reflect workflow-dependent prediction.",
+    "literal_unk": {
+      "cells": 1001,
+      "rows": 484,
+      "patients": 364,
+      "columns": [
+        "background_father",
+        "background_mother",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation"
+      ],
+      "by_column": {
+        "background_father": 95,
+        "background_mother": 84,
+        "itch": 6,
+        "grew": 402,
+        "hurt": 10,
+        "changed": 396,
+        "bleed": 6,
+        "elevation": 2
+      }
+    },
+    "current_baseline_unk_behavior": "src/data.py _to_bool maps UNK to None; tabular_matrix median/most-frequent imputes it (silent conversion)."
+  },
+  "unk_handling_by_strategy": {
+    "P0": {
+      "itch,grew,hurt,changed,bleed,elevation": "Convert UNK->None, median impute, scale (silent conversion, documented).",
+      "background_father,background_mother": "Excluded from primary; not used.",
+      "other_columns": "No UNK present; blank/NaN imputed by baseline."
+    },
+    "P1": {
+      "itch,grew,hurt,changed,bleed,elevation": "Convert UNK->None, median impute, scale; add miss_pattern_804 shared indicator; no unk_* indicator.",
+      "background_father,background_mother": "Excluded from primary.",
+      "other_columns": "No UNK present; blank/NaN imputed; miss_pattern_804 added."
+    },
+    "P2": {
+      "itch,grew,hurt,changed,bleed,elevation": "Keep UNK as explicit level; 3-level categorical {0,1,UNK} one-hot encoded; no UNK->None conversion.",
+      "background_father,background_mother": "Excluded from primary; if BG sensitivity enabled: {observed,MISSING,UNK} with train-only rare-level grouping.",
+      "other_columns": "No UNK present; baseline imputation."
+    },
+    "P3": {
+      "itch,grew,hurt,changed,bleed,elevation": "Create unk_<col> indicator (1 if UNK else 0); convert UNK->None for imputed numeric value; add miss_pattern_804; UNK not silently collapsed because indicator preserved.",
+      "background_father,background_mother": "Excluded from primary; if BG sensitivity enabled: explicit MISSING/UNK indicators/categories.",
+      "other_columns": "No UNK present; baseline imputation; miss_pattern_804 added."
+    },
+    "P4": {
+      "itch,grew,hurt,changed,bleed,elevation": "Residual UNK->None, median impute, scale (documented).",
+      "background_father,background_mother": "Excluded from primary.",
+      "other_columns": "No UNK present; residual blank/NaN imputed."
+    },
+    "P4b": {
+      "itch,grew,hurt,changed,bleed,elevation": "Residual unk_<col> indicator + imputed value; no silent collapse.",
+      "background_father,background_mother": "Excluded from primary; if BG sensitivity enabled: miss_bg_* + unk_bg_* / explicit levels.",
+      "other_columns": "No UNK present; residual blank/NaN imputed."
+    }
+  },
+  "preprocessing_strategies": [
+    {
+      "id": "P0",
+      "population": "full",
+      "risk_label": "baseline",
+      "miss_pattern_804": false,
+      "unk_indicators": false,
+      "unk_as_category": false
+    },
+    {
+      "id": "P1",
+      "population": "full",
+      "risk_label": "diagnostic_sensitivity_workflow_proxy_risk",
+      "miss_pattern_804": true,
+      "unk_indicators": false,
+      "unk_as_category": false
+    },
+    {
+      "id": "P2",
+      "population": "full",
+      "risk_label": "sensitivity",
+      "miss_pattern_804": false,
+      "unk_indicators": false,
+      "unk_as_category": true
+    },
+    {
+      "id": "P3",
+      "population": "full",
+      "risk_label": "diagnostic_sensitivity_workflow_proxy_risk",
+      "miss_pattern_804": true,
+      "unk_indicators": true,
+      "unk_as_category": false
+    },
+    {
+      "id": "P4",
+      "population": "complete_case_shared_pattern_excluded",
+      "risk_label": "population_effect",
+      "miss_pattern_804": false,
+      "unk_indicators": false,
+      "unk_as_category": false
+    },
+    {
+      "id": "P4b",
+      "population": "complete_case_shared_pattern_excluded",
+      "risk_label": "secondary_sensitivity",
+      "miss_pattern_804": false,
+      "unk_indicators": true,
+      "unk_as_category": false
+    }
+  ],
+  "models": {
+    "A-TAB-MLP": {
+      "architecture": "src.models.TabularEncoder",
+      "hidden": 32,
+      "dropout": 0.2,
+      "embedding_dim": 64,
+      "output_classes": 6,
+      "loss": "CrossEntropyLoss",
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "batch_size": 8,
+      "epochs": 25,
+      "class_weights": null,
+      "early_stopping_primary": false
+    },
+    "A-TAB-RF": {
+      "estimator": "RandomForestClassifier",
+      "n_estimators": 300,
+      "max_features": "sqrt",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "bootstrap": true,
+      "class_weight": null,
+      "n_jobs": 1,
+      "random_state": "per_seed"
+    }
+  },
+  "selection_rule": {
+    "primary_clinically_meaningful_candidates": [
+      "P0",
+      "P2",
+      "P4",
+      "P4b_secondary_only"
+    ],
+    "diagnostic_sensitivity_only": [
+      "P1",
+      "P3",
+      "P3-FULL-P3-BG"
+    ],
+    "automatic_selection_of_indicator_models_as_clinically_meaningful": false,
+    "report_with_and_without_indicators": true,
+    "selection_data": "validation_only",
+    "test_used_for_selection": false
+  },
+  "baseline_reproducibility_gate": {
+    "run_before_matrix": true,
+    "approval_required_before_gate": true,
+    "runs": [
+      {
+        "id": "GATE-P0-RF",
+        "population": "full",
+        "strategy": "P0",
+        "model": "A-TAB-RF",
+        "seed": 42
+      },
+      {
+        "id": "GATE-P0-MLP",
+        "population": "full",
+        "strategy": "P0",
+        "model": "A-TAB-MLP",
+        "seed": 42
+      }
+    ],
+    "required_checks": [
+      "split_indices_match_manifest",
+      "class_mapping_matches_config",
+      "raw_feature_list_exact",
+      "feature_order_saved",
+      "feature_dimension_saved",
+      "preprocessing_matches_P0_including_UNK_to_None",
+      "no_biopsed_no_identifiers_no_background_fields"
+    ],
+    "rf_reference": {
+      "validation_macro_f1": 0.5764312437151998,
+      "validation_accuracy": 0.7115628970775095,
+      "validation_weighted_f1": 0.6869118878914833,
+      "source": "results/metrics.json experiments.tabular"
+    },
+    "tolerance": {
+      "expected": "exact_match",
+      "max_abs_macro_f1_diff_if_explained": 0.002,
+      "stop_on_split_feature_mapping_mismatch": true,
+      "stop_on_unexplained_or_larger_discrepancy": true
+    },
+    "on_failure": "STOP and report cause; do not continue automatically"
+  },
+  "experiment_matrix": {
+    "primary": [
+      {
+        "id": "P3-FULL-P0",
+        "population": "full",
+        "strategy": "P0",
+        "risk_label": "baseline",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "id": "P3-FULL-P1",
+        "population": "full",
+        "strategy": "P1",
+        "risk_label": "diagnostic_sensitivity_workflow_proxy_risk",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "id": "P3-FULL-P2",
+        "population": "full",
+        "strategy": "P2",
+        "risk_label": "sensitivity",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "id": "P3-FULL-P3",
+        "population": "full",
+        "strategy": "P3",
+        "risk_label": "diagnostic_sensitivity_workflow_proxy_risk",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "id": "P3-CC-P4",
+        "population": "complete_case_shared_pattern_excluded",
+        "strategy": "P4",
+        "risk_label": "population_effect",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      }
+    ],
+    "secondary": [
+      {
+        "id": "P3-CC-P4b",
+        "population": "complete_case_shared_pattern_excluded",
+        "strategy": "P4b",
+        "risk_label": "secondary_sensitivity",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "id": "P3-FULL-P3-BG",
+        "population": "full",
+        "strategy": "P3_plus_background_father_mother",
+        "risk_label": "diagnostic_sensitivity_workflow_proxy_high_cardinality_risk",
+        "models": [
+          "A-TAB-MLP",
+          "A-TAB-RF"
+        ],
+        "seeds": [
+          42,
+          43,
+          44
+        ]
+      }
+    ],
+    "primary_fit_count": 30,
+    "secondary_fit_count": 12
+  },
+  "test_set_protection": {
+    "test_observed_in_earlier_experiments": true,
+    "test_is_independent": false,
+    "train_for_fitting": true,
+    "validation_for_all_comparisons_and_selection": true,
+    "inspect_test_during_iteration": false,
+    "freeze_configs_and_selection_before_test": true,
+    "freeze_artifact": "results/phase3/frozen_test_eval_plan.json",
+    "final_test_evaluation": "single_descriptive_batch_on_frozen_configs_only",
+    "select_model_based_on_test": false
+  },
+  "reproducibility": {
+    "split_seed": 42,
+    "model_seeds": [
+      42,
+      43,
+      44
+    ],
+    "deterministic_torch": true,
+    "dataloader_num_workers": 0,
+    "rf_n_jobs": 1,
+    "cpu_only_compatible": true,
+    "torch_version_observed": "2.9.1+cpu",
+    "cuda_available_observed": false,
+    "load_metadata_once": true,
+    "cache_transformed_matrices": true,
+    "no_image_loading": true
+  },
+  "required_artifacts_per_run": [
+    "preprocessing_sidecar.json (feature list/order/dimension, UNK rules, fit stats/categories)",
+    "metrics.json",
+    "predictions.csv",
+    "confusion_matrices.json",
+    "calibration_metrics.json",
+    "model_card.json"
+  ],
+  "evaluation": {
+    "metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "macro_f1",
+      "weighted_f1",
+      "per_class_precision",
+      "per_class_recall",
+      "per_class_f1",
+      "per_class_support",
+      "confusion_matrix",
+      "MEL_recall",
+      "SCC_recall",
+      "brier_multiclass",
+      "nll",
+      "ece"
+    ],
+    "ece_bins": 10,
+    "ece_binning": "top-1 confidence, equal-width bins over [0,1], last bin closed at 1.0",
+    "nll_clip": 1e-12,
+    "probability_sources": {
+      "A-TAB-MLP": "softmax(logits)",
+      "A-TAB-RF": "predict_proba"
+    }
+  },
+  "execution_gates": [
+    "Explicit approval to run P0 reproducibility gate only.",
+    "Run GATE-P0-RF and GATE-P0-MLP (seed 42). Verify feature list/order/dimensions, preprocessing, split indices, class mapping. Compare RF to reference Macro-F1 0.576431.",
+    "STOP on mismatch or unexplained discrepancy outside tolerance; report cause.",
+    "Explicit approval to run primary matrix after gate passes.",
+    "Run primary matrix; validation only during iteration; no test inspection.",
+    "Explicit approval for secondary sensitivities.",
+    "Freeze configs and selection decisions before test.",
+    "Explicit approval for final descriptive test batch.",
+    "Run final test batch on frozen configs only; produce report."
+  ],
+  "design_outputs": [
+    "reports/PHASE3_EXPERIMENT_DESIGN.md",
+    "configs/phase3_experiment_plan.json"
+  ]
+}

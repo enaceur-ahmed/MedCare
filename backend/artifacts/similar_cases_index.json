@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-12-07T10:27:03.650584+00:00",
+  "k": 10,
+  "embedding": "image_branch.forward_features (576), L2-normalised",
+  "similarity": "cosine",
+  "split": "train",
+  "n": 758,
+  "class_counts": {
+    "ACK": 239,
+    "BCC": 277,
+    "MEL": 16,
+    "NEV": 81,
+    "SEK": 75,
+    "SCC": 70
+  },
+  "image_checkpoint": "models/image_branch.pt",
+  "image_checkpoint_sha256": "28bac8dae2b85a5821c81fbf987bf95245efba85297950fd26a011e2c7f24aed",
+  "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+  "npz_sha256": "9f56e983125d26fc3e444dddd8733b4ba3a08a753c82376b0eef7ab1d40b4408",
+  "test_split_loaded": false
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "issue": "age_iqr_outliers",
+    "count": 53,
+    "examples": [
+      8,
+      9,
+      17,
+      10,
+      14,
+      21,
+      13,
+      17,
+      16,
+      10
+    ]
+  },
+  {
+    "issue": "diameter_1_zero_count",
+    "count": 4,
+    "note": "Zero diameter may be invalid or clinically unusual; verify."
+  },
+  {
+    "issue": "diameter_1_iqr_outliers",
+    "count": 63,
+    "examples": [
+      40.0,
+      32.0,
+      32.0,
+      30.0,
+      30.0,
+      31.0,
+      35.0,
+      30.0,
+      35.0,
+      40.0
+    ]
+  },
+  {
+    "issue": "diameter_2_zero_count",
+    "count": 4,
+    "note": "Zero diameter may be invalid or clinically unusual; verify."
+  },
+  {
+    "issue": "diameter_2_iqr_outliers",
+    "count": 102,
+    "examples": [
+      18.0,
+      18.0,
+      20.0,
+      20.0,
+      24.0,
+      20.0,
+      20.0,
+      18.0,
+      20.0,
+      21.0
+    ]
+  },
+  {
+    "issue": "orphan_image_files",
+    "count": 3,
+    "examples": [
+      "imgs_part_1.zip",
+      "imgs_part_2.zip",
+      "imgs_part_3.zip"
+    ]
+  },
+  {
+    "issue": "literal_UNK_token_in_string_columns",
+    "cells": 1001,
+    "columns": {
+      "background_father": 95,
+      "background_mother": 84,
+      "itch": 6,
+      "grew": 402,
+      "hurt": 10,
+      "changed": 396,
+      "bleed": 6,
+      "elevation": 2
+    },
+    "note": "UNK is semantically missing but not blank/NaN. Current src/data.py _to_bool maps UNK to None, so the model imputes it."
+  },
+  {
+    "issue": "zero_diameter_records",
+    "count": 4,
+    "records": [
+      {
+        "img_id": "PAT_631_1227_585.png",
+        "patient_id": "PAT_631",
+        "lesion_id": 1227,
+        "diagnostic": "BCC",
+        "biopsed": true,
+        "diameter_1": 0.0,
+        "diameter_2": 0.0
+      },
+      {
+        "img_id": "PAT_751_1497_215.png",
+        "patient_id": "PAT_751",
+        "lesion_id": 1497,
+        "diagnostic": "SCC",
+        "biopsed": true,
+        "diameter_1": 0.0,
+        "diameter_2": 0.0
+      },
+      {
+        "img_id": "PAT_562_1110_360.png",
+        "patient_id": "PAT_562",
+        "lesion_id": 1110,
+        "diagnostic": "BCC",
+        "biopsed": true,
+        "diameter_1": 0.0,
+        "diameter_2": 0.0
+      },
+      {
+        "img_id": "PAT_767_1501_691.png",
+        "patient_id": "PAT_767",
+        "lesion_id": 1501,
+        "diagnostic": "BCC",
+        "biopsed": true,
+        "diameter_1": 0.0,
+        "diameter_2": 0.0
+      }
+    ],
+    "note": "All four zero-diameter rows are biopsed=True; verify whether zero is a real measurement or an entry error."
+  }
+]

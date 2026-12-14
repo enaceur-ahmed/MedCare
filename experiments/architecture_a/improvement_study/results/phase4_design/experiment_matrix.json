@@ -1,0 +1,1932 @@
+{
+  "phase": "4",
+  "status": "DESIGN_ONLY_NOT_APPROVED_FOR_EXECUTION",
+  "generated_at": "2026-12-06T21:34:02.331145+00:00",
+  "seeds": {
+    "tabular": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "image": [
+      42,
+      43,
+      44
+    ]
+  },
+  "baseline": {
+    "tabular": "P0 (phase3_preprocessing), RF/MLP as in Phase 3",
+    "image": "D0-REPRO + existing checkpoint (inference results, Phase 2)"
+  },
+  "fit_counts": {
+    "by_tier": {
+      "primary": 65,
+      "secondary": 19,
+      "optional": 3
+    },
+    "by_branch": {
+      "tabular": {
+        "primary": 50,
+        "secondary": 10,
+        "optional": 0
+      },
+      "image": {
+        "primary": 15,
+        "secondary": 9,
+        "optional": 3
+      }
+    },
+    "minimum_set": 65,
+    "fusion_fits": 0
+  },
+  "est_runtime_cpu_s": {
+    "tabular": {
+      "primary": 219,
+      "secondary": 56,
+      "optional": 0
+    },
+    "image": {
+      "primary": 21273,
+      "secondary": 18912,
+      "optional": 5808
+    }
+  },
+  "experiments": [
+    {
+      "id": "P4T-BASE-RF",
+      "workstream": "baseline",
+      "tier": "primary",
+      "model": "A-TAB-RF",
+      "hypothesis": "Reference: P0 RF, class_weight=None.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "none",
+      "loss": "gini (RF)",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": "seed",
+        "class_weight": null
+      },
+      "comparator": null,
+      "controlled_factor": null,
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 0.7,
+      "est_runtime_cpu_s_total": 3.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/baseline/P4T-BASE-RF",
+      "checkpoint_dir": null,
+      "risks": [
+        "Seeds 42-44 must reproduce phase3_primary_corrected exactly (reproducibility check)."
+      ]
+    },
+    {
+      "id": "P4T-BASE-MLP",
+      "workstream": "baseline",
+      "tier": "primary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Reference: P0 MLP, unweighted CE.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "class_weights": null
+      },
+      "comparator": null,
+      "controlled_factor": null,
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.5,
+      "est_runtime_cpu_s_total": 27.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/baseline/P4T-BASE-MLP",
+      "checkpoint_dir": null,
+      "risks": [
+        "Seeds 42-44 must reproduce phase3_primary_corrected exactly."
+      ]
+    },
+    {
+      "id": "A-RF-BAL",
+      "workstream": "A_class_weights",
+      "tier": "primary",
+      "model": "A-TAB-RF",
+      "hypothesis": "class_weight='balanced' raises MEL/SCC recall and macro-F1 vs P4T-BASE-RF without large accuracy loss.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "class_weight='balanced' (n/(K*n_c) from the bootstrap-independent full train labels)",
+      "loss": "weighted gini",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": "seed",
+        "class_weight": "balanced"
+      },
+      "comparator": "P4T-BASE-RF",
+      "controlled_factor": "class_weight",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 0.7,
+      "est_runtime_cpu_s_total": 3.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/A_class_weights/A-RF-BAL",
+      "checkpoint_dir": null,
+      "risks": [
+        "Fully grown trees may still memorise the 16 MEL rows; weights mainly shift leaf votes."
+      ]
+    },
+    {
+      "id": "A-RF-BSUB",
+      "workstream": "A_class_weights",
+      "tier": "primary",
+      "model": "A-TAB-RF",
+      "hypothesis": "class_weight='balanced_subsample' (weights recomputed per bootstrap) behaves like or better than 'balanced'.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "class_weight='balanced_subsample'",
+      "loss": "weighted gini",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": "seed",
+        "class_weight": "balanced_subsample"
+      },
+      "comparator": "P4T-BASE-RF",
+      "controlled_factor": "class_weight",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 0.7,
+      "est_runtime_cpu_s_total": 3.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/A_class_weights/A-RF-BSUB",
+      "checkpoint_dir": null,
+      "risks": [
+        "Bootstrap samples can contain very few MEL rows -> very large per-tree weights."
+      ]
+    },
+    {
+      "id": "A-MLP-WCE-INV",
+      "workstream": "A_class_weights",
+      "tier": "primary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Inverse-frequency weighted CE improves balanced accuracy / MEL / SCC recall vs unweighted CE.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "weighted CE, inverse frequency, normalised to mean sample weight 1, no clipping (max/min ratio 17.3)",
+      "loss": "CrossEntropyLoss(weight=w_inverse)",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "class_weights": {
+          "ACK": 0.5285913528591353,
+          "BCC": 0.4560770156438027,
+          "MEL": 7.895833333333333,
+          "NEV": 1.559670781893004,
+          "SEK": 1.6844444444444446,
+          "SCC": 1.8047619047619046
+        }
+      },
+      "comparator": "P4T-BASE-MLP",
+      "controlled_factor": "loss class weights",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.5,
+      "est_runtime_cpu_s_total": 27.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/A_class_weights/A-MLP-WCE-INV",
+      "checkpoint_dir": null,
+      "risks": [
+        "MEL weight ~7.9 on 16 rows: high gradient variance, may over-predict MEL (precision drop)."
+      ]
+    },
+    {
+      "id": "A-MLP-WCE-EN",
+      "workstream": "A_class_weights",
+      "tier": "primary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Softer effective-number weights (beta=0.99) give part of the minority-recall gain with less precision loss.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "weighted CE, effective number beta=0.99, normalised to mean sample weight 1",
+      "loss": "CrossEntropyLoss(weight=w_effective_number)",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "class_weights": {
+          "ACK": 0.7636439443439264,
+          "BCC": 0.7402516170932288,
+          "MEL": 4.675493564766391,
+          "NEV": 1.246980372509953,
+          "SEK": 1.311844939882311,
+          "SCC": 1.3748245952319322
+        },
+        "beta": 0.99
+      },
+      "comparator": "P4T-BASE-MLP",
+      "controlled_factor": "loss class weights",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.5,
+      "est_runtime_cpu_s_total": 27.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/A_class_weights/A-MLP-WCE-EN",
+      "checkpoint_dir": null,
+      "risks": [
+        "beta chosen a priori, not tuned; result specific to this beta."
+      ]
+    },
+    {
+      "id": "A-MLP-WCE-SQRT",
+      "workstream": "A_class_weights",
+      "tier": "secondary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Square-root inverse weighting is a milder alternative (max/min ratio 4.2).",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "weighted CE, 1/sqrt(n_c), normalised to mean sample weight 1",
+      "loss": "CrossEntropyLoss(weight=w_sqrt_inverse)",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "class_weights": {
+          "ACK": 0.7891695627551837,
+          "BCC": 0.7330429016760095,
+          "MEL": 3.0500663426005046,
+          "NEV": 1.3555850411557797,
+          "SEK": 1.4087652991572948,
+          "SCC": 1.4582106212176165
+        }
+      },
+      "comparator": "P4T-BASE-MLP",
+      "controlled_factor": "loss class weights",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.5,
+      "est_runtime_cpu_s_total": 27.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/A_class_weights/A-MLP-WCE-SQRT",
+      "checkpoint_dir": null,
+      "risks": [
+        "Overlaps EN(0.99); run only if A primary results are ambiguous."
+      ]
+    },
+    {
+      "id": "B-MLP-FL-G1",
+      "workstream": "B_focal_loss",
+      "tier": "primary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Focal loss gamma=1 (no alpha) focuses on hard examples and improves macro-F1 / minority recall vs CE.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "focal modulation only (alpha=None)",
+      "loss": "FocalLoss(gamma=1, alpha=None)",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "gamma": 1.0,
+        "alpha": null
+      },
+      "comparator": "P4T-BASE-MLP",
+      "controlled_factor": "loss function",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.8,
+      "est_runtime_cpu_s_total": 29.0,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/B_focal_loss/B-MLP-FL-G1",
+      "checkpoint_dir": null,
+      "risks": [
+        "Hard examples include label-noise cases (12 conflicting duplicate groups)."
+      ]
+    },
+    {
+      "id": "B-MLP-FL-G2",
+      "workstream": "B_focal_loss",
+      "tier": "primary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Stronger focusing gamma=2 (no alpha).",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "focal modulation only (alpha=None)",
+      "loss": "FocalLoss(gamma=2, alpha=None)",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "gamma": 2.0,
+        "alpha": null
+      },
+      "comparator": "P4T-BASE-MLP",
+      "controlled_factor": "loss function",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.8,
+      "est_runtime_cpu_s_total": 29.0,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/B_focal_loss/B-MLP-FL-G2",
+      "checkpoint_dir": null,
+      "risks": [
+        "Down-weights easy BCC/ACK; may under-fit with 25 fixed epochs."
+      ]
+    },
+    {
+      "id": "B-MLP-FL-G2-AEN",
+      "workstream": "B_focal_loss",
+      "tier": "secondary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Focal gamma=2 with alpha = effective-number weights (the ONLY class weighting in this run).",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "alpha = w_effective_number(beta=0.99); no additional CE weight",
+      "loss": "FocalLoss(gamma=2, alpha=w_en)",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "gamma": 2.0,
+        "alpha": {
+          "ACK": 0.7636439443439264,
+          "BCC": 0.7402516170932288,
+          "MEL": 4.675493564766391,
+          "NEV": 1.246980372509953,
+          "SEK": 1.311844939882311,
+          "SCC": 1.3748245952319322
+        }
+      },
+      "comparator": "B-MLP-FL-G2 and A-MLP-WCE-EN",
+      "controlled_factor": "alpha on top of focusing",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 5.8,
+      "est_runtime_cpu_s_total": 29.0,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/B_focal_loss/B-MLP-FL-G2-AEN",
+      "checkpoint_dir": null,
+      "risks": [
+        "Interpretable only next to both comparators."
+      ]
+    },
+    {
+      "id": "C-RF-ROS",
+      "workstream": "C_oversampling",
+      "tier": "primary",
+      "model": "A-TAB-RF",
+      "hypothesis": "Random oversampling of training rows to the majority count improves minority recall vs P4T-BASE-RF.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "RandomOverSampler(sampling_strategy='not majority', random_state=seed) on transformed TRAIN rows only",
+      "loss": "gini (RF)",
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": "seed",
+        "class_weight": null,
+        "oversampling": "not_majority",
+        "train_rows_after": 1662
+      },
+      "comparator": "P4T-BASE-RF",
+      "controlled_factor": "training-row resampling",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 1.5,
+      "est_runtime_cpu_s_total": 7.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/C_oversampling/C-RF-ROS",
+      "checkpoint_dir": null,
+      "risks": [
+        "MEL rows duplicated ~17x: RF bootstrap memorisation; OOB-style optimism; no new information."
+      ]
+    },
+    {
+      "id": "C-MLP-ROS",
+      "workstream": "C_oversampling",
+      "tier": "primary",
+      "model": "A-TAB-MLP",
+      "hypothesis": "Random oversampling improves MLP minority recall vs P4T-BASE-MLP.",
+      "branch": "tabular",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "strategy": "P0",
+        "builder": "phase3_preprocessing.build_cell('P0')",
+        "fit_on": "train",
+        "feature_count": 33,
+        "feature_order_hash": "75930fb6c6636f0363dc2a8e1f429c7c078ac5fd6c3a197fa710988561699dbd"
+      },
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier"
+      ],
+      "test_access": false,
+      "imbalance_strategy": "RandomOverSampler(sampling_strategy='not majority', random_state=seed) on transformed TRAIN rows only",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "architecture": "TabularEncoder 33->32->64->6",
+        "activation": "ReLU",
+        "dropout": 0.2,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 8,
+        "epochs": 25,
+        "early_stopping": null,
+        "seed_function": "set_global_seed(seed)",
+        "class_weights": null,
+        "oversampling": "not_majority",
+        "train_rows_after": 1662,
+        "note": "25 epochs over 1662 rows = 2.19x more optimizer steps than baseline"
+      },
+      "comparator": "P4T-BASE-MLP",
+      "controlled_factor": "training-row resampling",
+      "n_fits": 5,
+      "est_runtime_cpu_s_per_fit": 12.1,
+      "est_runtime_cpu_s_total": 60.5,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/C_oversampling/C-MLP-ROS",
+      "checkpoint_dir": null,
+      "risks": [
+        "Confounded with 2.19x more gradient steps; minority overfitting."
+      ]
+    },
+    {
+      "id": "D0-REPRO",
+      "workstream": "D_image",
+      "tier": "primary",
+      "hypothesis": "Seeded re-run of the ORIGINAL recipe gives a seed-variance reference for the existing checkpoint (not a reproduction of its weights).",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "full",
+      "augmentation": "none",
+      "augmentation_spec": [],
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "Adam",
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "scheduler": null,
+        "batch_size": 8,
+        "epochs": 12,
+        "early_stopping": null,
+        "checkpoint_selection": "last epoch (as original); per-epoch validation logged only"
+      },
+      "comparator": null,
+      "controlled_factor": null,
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 1512,
+      "est_runtime_cpu_s_total": 4536,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D0-REPRO",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D0-REPRO",
+      "risks": [
+        "Original checkpoint was unseeded: exact weights are not reproducible; train acc 0.95 vs val 0.59 expected."
+      ]
+    },
+    {
+      "id": "D-FT-HEAD",
+      "workstream": "D_image",
+      "tier": "primary",
+      "hypothesis": "A frozen ImageNet backbone with a trained linear head overfits less than fine-tuning.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "frozen",
+      "augmentation": "none",
+      "augmentation_spec": [],
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 100,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 10,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "head only",
+        "note": "no augmentation -> backbone features cached once (train+val forward pass)"
+      },
+      "comparator": "D-FT-PARTIAL",
+      "controlled_factor": "trainable depth",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 123,
+      "est_runtime_cpu_s_total": 369,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-FT-HEAD",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-FT-HEAD",
+      "risks": [
+        "Generic ImageNet features may be too weak (underfitting)."
+      ]
+    },
+    {
+      "id": "D-FT-PARTIAL",
+      "workstream": "D_image",
+      "tier": "primary",
+      "hypothesis": "Partial fine-tuning (last 4 blocks) with low LR, weight decay and early stopping improves validation macro-F1 over D0-REPRO.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "partial",
+      "augmentation": "none",
+      "augmentation_spec": [],
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "backbone.features[9:13] + head"
+      },
+      "comparator": "D0-REPRO (recipe) / D-FT-HEAD, D-FT-FULL (depth)",
+      "controlled_factor": "trainable depth + regularised recipe",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 1760,
+      "est_runtime_cpu_s_total": 5280,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-FT-PARTIAL",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-FT-PARTIAL",
+      "risks": [
+        "Several recipe factors change at once vs D0 (stated)."
+      ]
+    },
+    {
+      "id": "D-AUG-GEOM",
+      "workstream": "D_image",
+      "tier": "primary",
+      "hypothesis": "Conservative geometric augmentation reduces the train/validation gap and improves macro-F1 vs D-FT-PARTIAL.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "partial",
+      "augmentation": "geom",
+      "augmentation_spec": [
+        {
+          "op": "RandomHorizontalFlip",
+          "p": 0.5
+        },
+        {
+          "op": "RandomVerticalFlip",
+          "p": 0.5
+        },
+        {
+          "op": "RandomRotation",
+          "degrees": 15,
+          "fill": "reflect-equivalent / mean pixel"
+        },
+        {
+          "op": "RandomResizedCrop",
+          "size": 224,
+          "scale": [
+            0.85,
+            1.0
+          ],
+          "ratio": [
+            0.95,
+            1.05
+          ]
+        }
+      ],
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "backbone.features[9:13] + head"
+      },
+      "comparator": "D-FT-PARTIAL",
+      "controlled_factor": "augmentation",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 1936,
+      "est_runtime_cpu_s_total": 5808,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-AUG-GEOM",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-AUG-GEOM",
+      "risks": [
+        "Crops could cut lesion borders; rotation fill artefacts."
+      ]
+    },
+    {
+      "id": "D-IMB-WCE",
+      "workstream": "D_image",
+      "tier": "primary",
+      "hypothesis": "Effective-number weighted CE improves MEL/SCC recall vs D-FT-PARTIAL.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "partial",
+      "augmentation": "none",
+      "augmentation_spec": [],
+      "imbalance_strategy": "weighted CE, effective number beta=0.99 (train labels)",
+      "loss": "CrossEntropyLoss(weight=w_en)",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "backbone.features[9:13] + head",
+        "class_weights": {
+          "ACK": 0.7636439443439264,
+          "BCC": 0.7402516170932288,
+          "MEL": 4.675493564766391,
+          "NEV": 1.246980372509953,
+          "SEK": 1.311844939882311,
+          "SCC": 1.3748245952319322
+        }
+      },
+      "comparator": "D-FT-PARTIAL",
+      "controlled_factor": "loss class weights",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 1760,
+      "est_runtime_cpu_s_total": 5280,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-IMB-WCE",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-IMB-WCE",
+      "risks": [
+        "Early stopping on macro-F1 interacts with weighting (both favour minority classes)."
+      ]
+    },
+    {
+      "id": "D-FT-FULL",
+      "workstream": "D_image",
+      "tier": "secondary",
+      "hypothesis": "Full fine-tuning with the regularised recipe vs partial.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "full",
+      "augmentation": "none",
+      "augmentation_spec": [],
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "all"
+      },
+      "comparator": "D-FT-PARTIAL",
+      "controlled_factor": "trainable depth",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 2520,
+      "est_runtime_cpu_s_total": 7560,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-FT-FULL",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-FT-FULL",
+      "risks": [
+        "Most expensive; highest overfitting risk."
+      ]
+    },
+    {
+      "id": "D-AUG-GEOMCOLOR",
+      "workstream": "D_image",
+      "tier": "secondary",
+      "hypothesis": "Adding mild brightness/contrast/saturation jitter (no hue) to geometric augmentation.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "partial",
+      "augmentation": "geom_color",
+      "augmentation_spec": [
+        {
+          "op": "RandomHorizontalFlip",
+          "p": 0.5
+        },
+        {
+          "op": "RandomVerticalFlip",
+          "p": 0.5
+        },
+        {
+          "op": "RandomRotation",
+          "degrees": 15,
+          "fill": "reflect-equivalent / mean pixel"
+        },
+        {
+          "op": "RandomResizedCrop",
+          "size": 224,
+          "scale": [
+            0.85,
+            1.0
+          ],
+          "ratio": [
+            0.95,
+            1.05
+          ]
+        },
+        {
+          "op": "ColorJitter",
+          "brightness": 0.1,
+          "contrast": 0.1,
+          "saturation": 0.05,
+          "hue": 0.0
+        }
+      ],
+      "imbalance_strategy": "none",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "backbone.features[9:13] + head"
+      },
+      "comparator": "D-AUG-GEOM",
+      "controlled_factor": "colour augmentation",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 2024,
+      "est_runtime_cpu_s_total": 6072,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-AUG-GEOMCOLOR",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-AUG-GEOMCOLOR",
+      "risks": [
+        "Colour carries diagnostic information (erythema, pigment); kept mild, hue fixed."
+      ]
+    },
+    {
+      "id": "D-IMB-SAMPLER",
+      "workstream": "D_image",
+      "tier": "secondary",
+      "hypothesis": "Class-balanced sampling (WeightedRandomSampler, weights ~1/sqrt(n_c), replacement) vs weighted CE.",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "partial",
+      "augmentation": "none",
+      "augmentation_spec": [],
+      "imbalance_strategy": "WeightedRandomSampler per-sample weight 1/sqrt(n_c), epoch length 758",
+      "loss": "CrossEntropyLoss",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "backbone.features[9:13] + head",
+        "sampler": "WeightedRandomSampler(replacement=True, num_samples=758)"
+      },
+      "comparator": "D-FT-PARTIAL and D-IMB-WCE",
+      "controlled_factor": "sampling vs loss weighting",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 1760,
+      "est_runtime_cpu_s_total": 5280,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-IMB-SAMPLER",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-IMB-SAMPLER",
+      "risks": [
+        "MEL images repeated many times per epoch -> memorisation."
+      ]
+    },
+    {
+      "id": "D-COMBO",
+      "workstream": "D_image",
+      "tier": "optional",
+      "hypothesis": "Partial FT + the better augmentation + the better imbalance method (chosen from primary/secondary on validation).",
+      "branch": "image",
+      "model": "ImageBranch (MobileNetV3-Small features -> avgpool -> 576 -> Linear(576,6))",
+      "train_population": {
+        "name": "full_train",
+        "split": "train",
+        "n": 758
+      },
+      "validation_population": {
+        "name": "full_validation",
+        "split": "validation",
+        "n": 787,
+        "class_counts": {
+          "ACK": 258,
+          "BCC": 291,
+          "MEL": 17,
+          "NEV": 83,
+          "SEK": 73,
+          "SCC": 65
+        }
+      },
+      "preprocessing": {
+        "resize": 224,
+        "normalisation": "ImageNet mean/std (identical to src.data.load_image_tensor)",
+        "storage": "preloaded uint8 tensors, normalised on the fly",
+        "init": "ImageNet weights (torchvision IMAGENET1K_V1)"
+      },
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "metrics_primary": [
+        "macro_f1",
+        "balanced_accuracy",
+        "per_class_recall"
+      ],
+      "metrics_secondary": [
+        "accuracy",
+        "weighted_f1",
+        "per_class_precision",
+        "per_class_f1",
+        "confusion_matrix",
+        "nll",
+        "ece",
+        "brier",
+        "train_vs_val_gap_per_epoch",
+        "confidence_of_errors",
+        "reliability_diagram"
+      ],
+      "test_access": false,
+      "fine_tuning_regime": "partial",
+      "augmentation": "geom",
+      "augmentation_spec": [
+        {
+          "op": "RandomHorizontalFlip",
+          "p": 0.5
+        },
+        {
+          "op": "RandomVerticalFlip",
+          "p": 0.5
+        },
+        {
+          "op": "RandomRotation",
+          "degrees": 15,
+          "fill": "reflect-equivalent / mean pixel"
+        },
+        {
+          "op": "RandomResizedCrop",
+          "size": 224,
+          "scale": [
+            0.85,
+            1.0
+          ],
+          "ratio": [
+            0.95,
+            1.05
+          ]
+        }
+      ],
+      "imbalance_strategy": "to be fixed after primary results",
+      "loss": "to be fixed after primary results",
+      "hyperparameters": {
+        "optimizer": "AdamW",
+        "lr_head": 0.001,
+        "lr_backbone": 0.0001,
+        "weight_decay": 0.0001,
+        "scheduler": "cosine annealing over max_epochs, 1 warm-up epoch",
+        "batch_size": 16,
+        "max_epochs": 30,
+        "early_stopping": {
+          "monitor": "validation macro_f1",
+          "patience": 6,
+          "min_delta": 0.0
+        },
+        "checkpoint_selection": "best validation macro-F1 epoch (ties -> lower validation NLL); last epoch also saved",
+        "bn_policy": "BatchNorm layers in frozen blocks kept in eval mode",
+        "trainable_blocks": "backbone.features[9:13] + head"
+      },
+      "comparator": "components",
+      "controlled_factor": "combination",
+      "n_fits": 3,
+      "est_runtime_cpu_s_per_fit": 1936,
+      "est_runtime_cpu_s_total": 5808,
+      "output_dir": "experiments/architecture_a/improvement_study/results/phase4/D_image/D-COMBO",
+      "checkpoint_dir": "experiments/architecture_a/improvement_study/checkpoints/phase4/D_image/D-COMBO",
+      "risks": [
+        "Adaptive choice on validation -> optimistic; requires separate approval."
+      ]
+    }
+  ],
+  "fusion_proposal": {
+    "in_execution_matrix": false,
+    "n_fits": 0,
+    "see": "reports/PHASE4_EXPERIMENT_DESIGN.md section 9"
+  }
+}

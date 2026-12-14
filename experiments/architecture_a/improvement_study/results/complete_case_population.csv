@@ -1,0 +1,4 @@
+split,records_before,records_after_complete_case,records_removed,patients_before,patients_after_complete_case,class_ACK_before,class_BCC_before,class_MEL_before,class_NEV_before,class_SCC_before,class_SEK_before,class_ACK_after,class_BCC_after,class_MEL_after,class_NEV_after,class_SCC_after,class_SEK_after
+train,758,486,272,458,261,239,277,16,81,70,75,85,277,16,28,70,10
+validation,787,514,273,458,266,258,291,17,83,65,73,110,291,17,19,65,12
+test,753,494,259,457,267,233,277,19,80,57,87,88,277,19,28,57,25

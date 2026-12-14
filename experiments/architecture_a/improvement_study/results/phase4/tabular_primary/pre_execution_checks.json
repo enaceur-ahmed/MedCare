@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-06T21:54:08.382272+00:00",
+  "checks": [
+    {
+      "check": "split manifest SHA256 == frozen value",
+      "passed": true
+    },
+    {
+      "check": "all 17 protected input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "exactly the 10 approved Tabular Primary experiments, in order",
+      "passed": true
+    },
+    {
+      "check": "planned fits == 50",
+      "passed": true
+    },
+    {
+      "check": "every experiment uses seeds 42..46",
+      "passed": true
+    },
+    {
+      "check": "test guard holds 753 frozen test indices (used for rejection only)",
+      "passed": true
+    },
+    {
+      "check": "no test index in P0 train or validation rows",
+      "passed": true
+    },
+    {
+      "check": "P0 uses the full population 758/787",
+      "passed": true
+    },
+    {
+      "check": "P0 feature-order hash == 75930fb6...",
+      "passed": true
+    },
+    {
+      "check": "P0 matrices 758x33 / 787x33",
+      "passed": true
+    },
+    {
+      "check": "P0 matrices == tabular_matrix fitted on TRAIN records only (exact)",
+      "passed": true
+    },
+    {
+      "check": "class counts recomputed from y_train == manifest training counts",
+      "passed": true
+    },
+    {
+      "check": "validation class counts == design (validation unchanged)",
+      "passed": true
+    },
+    {
+      "check": "planned oversampled training rows == 1662 (arithmetic; sampler not run)",
+      "passed": true
+    },
+    {
+      "check": "P4T-BASE-RF: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "P4T-BASE-RF: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "P4T-BASE-MLP: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "P4T-BASE-MLP: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "A-RF-BAL: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "A-RF-BAL: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "A-RF-BSUB: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "A-RF-BSUB: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "A-MLP-WCE-INV: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "A-MLP-WCE-INV: weights == inverse from y_train",
+      "passed": true
+    },
+    {
+      "check": "A-MLP-WCE-INV: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "A-MLP-WCE-EN: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "A-MLP-WCE-EN: weights == effective_number from y_train",
+      "passed": true
+    },
+    {
+      "check": "A-MLP-WCE-EN: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "B-MLP-FL-G1: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "B-MLP-FL-G1: focal without any extra class weight",
+      "passed": true
+    },
+    {
+      "check": "B-MLP-FL-G1: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "B-MLP-FL-G2: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "B-MLP-FL-G2: focal without any extra class weight",
+      "passed": true
+    },
+    {
+      "check": "B-MLP-FL-G2: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "C-RF-ROS: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "C-RF-ROS: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "C-MLP-ROS: no class weighting combined with oversampling",
+      "passed": true
+    },
+    {
+      "check": "C-MLP-ROS: output directory does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "batch directory results/phase4/tabular_primary does not exist yet",
+      "passed": true
+    },
+    {
+      "check": "Phase 3 reference for gate exists: A-TAB-RF seed 42",
+      "passed": true
+    },
+    {
+      "check": "Phase 3 reference for gate exists: A-TAB-RF seed 43",
+      "passed": true
+    },
+    {
+      "check": "Phase 3 reference for gate exists: A-TAB-RF seed 44",
+      "passed": true
+    },
+    {
+      "check": "Phase 3 reference for gate exists: A-TAB-MLP seed 42",
+      "passed": true
+    },
+    {
+      "check": "Phase 3 reference for gate exists: A-TAB-MLP seed 43",
+      "passed": true
+    },
+    {
+      "check": "Phase 3 reference for gate exists: A-TAB-MLP seed 44",
+      "passed": true
+    }
+  ]
+}

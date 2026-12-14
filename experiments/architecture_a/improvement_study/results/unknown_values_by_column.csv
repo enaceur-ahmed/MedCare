@@ -1,0 +1,9 @@
+column,unknown_count,unknown_pct,dominant_class_when_unknown,biopsed_true_count,biopsed_false_count,ACK_unknown_count,ACK_unknown_pct,BCC_unknown_count,BCC_unknown_pct,MEL_unknown_count,MEL_unknown_pct,NEV_unknown_count,NEV_unknown_pct,SCC_unknown_count,SCC_unknown_pct,SEK_unknown_count,SEK_unknown_pct
+background_father,95,4.134,BCC,95,0,19,2.6027,42,4.9704,5,9.6154,11,4.5082,13,6.7708,5,2.1277
+background_mother,84,3.6554,BCC,84,0,12,1.6438,39,4.6154,5,9.6154,11,4.5082,12,6.25,5,2.1277
+itch,6,0.2611,SCC,6,0,2,0.274,0,0.0,0,0.0,1,0.4098,3,1.5625,0,0.0
+grew,402,17.4935,BCC,402,0,6,0.8219,266,31.4793,11,21.1538,36,14.7541,75,39.0625,8,3.4043
+hurt,10,0.4352,NEV,10,0,1,0.137,3,0.355,0,0.0,5,2.0492,1,0.5208,0,0.0
+changed,396,17.2324,BCC,396,0,2,0.274,266,31.4793,9,17.3077,36,14.7541,75,39.0625,8,3.4043
+bleed,6,0.2611,BCC,6,0,0,0.0,5,0.5917,0,0.0,1,0.4098,0,0.0,0,0.0
+elevation,2,0.087,MEL,2,0,0,0.0,0,0.0,1,1.9231,1,0.4098,0,0.0,0,0.0

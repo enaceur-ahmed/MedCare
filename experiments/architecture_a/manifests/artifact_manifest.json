@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-12-05T21:49:14.911040+00:00",
+  "models": {
+    "image": {
+      "path": "models\\image_branch.pt",
+      "sha256": "28bac8dae2b85a5821c81fbf987bf95245efba85297950fd26a011e2c7f24aed",
+      "size": 10321663
+    },
+    "tabular_encoder": {
+      "path": "models\\tabular_encoder.pt",
+      "sha256": "3317a43c24f635ee0844692d07617b8513a20b6ed92c9279601701c46071f18c",
+      "size": 17525
+    },
+    "tabular_rf": {
+      "path": "models\\tabular_rf.pkl",
+      "sha256": "1fb939344963ec047b9fd68651266ac5e644fcb4c9b2e8bdd07a8e98c3b2ec0b",
+      "size": 14220645
+    },
+    "fusion_image_tabular": {
+      "path": "models\\fusion_image_tabular.pt",
+      "sha256": "54362854bc2a00f5e30a4c8c113a954a749c2a78135c2a82becec5ad06a79116",
+      "size": 17485
+    },
+    "fusion_image_text": {
+      "path": "models\\fusion_image_text.pt",
+      "sha256": "017fa6862afc832b4ffc15140366ccc92548c8b08eab70f06cc7758432fe4e78",
+      "size": 17461
+    },
+    "fusion_tabular_text": {
+      "path": "models\\fusion_tabular_text.pt",
+      "sha256": "b49bd7953ebdc9403412a64519aa59afad621a87b117180a94d72c718c7cb827",
+      "size": 5189
+    },
+    "fusion_image_tabular_text": {
+      "path": "models\\fusion_image_tabular_text.pt",
+      "sha256": "9295101d676d84218c84908f2fc02de978c2afbbadd63afaeeedd8e593bc1d4a",
+      "size": 19125
+    },
+    "text_encoder": {
+      "path": "models\\text_encoder.pt",
+      "sha256": "afe9925b2f7293e3d6ec3ee914644e0919f534dab6555ab5adfa395a6c65a54f",
+      "size": 131791
+    },
+    "text_lr": {
+      "path": "models\\text_lr.pkl",
+      "sha256": "96f13924dda4561abe4f1dd2228586c39168fb45423a93492250db9f4aa6c713",
+      "size": 24712
+    },
+    "text_vectorizer": {
+      "path": "models\\text_vectorizer.pkl",
+      "sha256": "e5a5d28fbca8d00a1c5a2af5dc7dd0a7c8988a9d7da68b394e02e74df2d25689",
+      "size": 19986
+    }
+  },
+  "preprocessor": {
+    "path": "experiments\\architecture_a\\artifacts\\preprocessor.pkl",
+    "sha256": "e05dc6eff4668f9518826be89a2982a83921818ab855ef2d3574a6b0405be710"
+  },
+  "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+  "class_names": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SEK",
+    "SCC"
+  ],
+  "primary_fusion": [
+    "image",
+    "tabular"
+  ],
+  "text_role": "Text is retained as an optional metadata-derived research baseline. It is not part of the primary Architecture A comparison and no text model was trained or modified in this phase."
+}

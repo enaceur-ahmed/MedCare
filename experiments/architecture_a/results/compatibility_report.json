@@ -1,0 +1,209 @@
+{
+  "checked_at": "2026-12-05T22:02:34.647190+00:00",
+  "ok": true,
+  "checks": [
+    {
+      "name": "image checkpoint loads strictly",
+      "status": "VERIFIED",
+      "detail": {
+        "head_shape": [
+          6,
+          576
+        ]
+      }
+    },
+    {
+      "name": "image embedding dimension is 576",
+      "status": "VERIFIED",
+      "detail": {
+        "embedding_dim": 576
+      }
+    },
+    {
+      "name": "tabular encoder loads strictly",
+      "status": "VERIFIED",
+      "detail": {
+        "input_dim": 33,
+        "embedding_dim": 64,
+        "head_shape": [
+          6,
+          64
+        ]
+      }
+    },
+    {
+      "name": "saved preprocessor produces 33 tabular features",
+      "status": "VERIFIED",
+      "detail": {
+        "feature_count": 33
+      }
+    },
+    {
+      "name": "random forest is compatible with 33 features and classes 0..5",
+      "status": "VERIFIED",
+      "detail": {
+        "n_features_in": 33,
+        "classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_estimators": 300
+      }
+    },
+    {
+      "name": "image+tabular fusion expects 640 inputs and emits 6 classes",
+      "status": "VERIFIED",
+      "detail": {
+        "input_dim": 640,
+        "head_shape": [
+          6,
+          640
+        ],
+        "specs": [
+          [
+            "image",
+            576
+          ],
+          [
+            "tabular",
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "name": "fusion input equals image embedding + tabular embedding",
+      "status": "VERIFIED",
+      "detail": {
+        "fusion_input": 640,
+        "image": 576,
+        "tabular": 64
+      }
+    },
+    {
+      "name": "legacy text artifacts still load and match their saved dimensions",
+      "status": "VERIFIED",
+      "detail": {
+        "projection_shape": [
+          64,
+          498
+        ],
+        "vectorizer_vocabulary": 498,
+        "text_lr_coef_shape": [
+          6,
+          498
+        ]
+      }
+    }
+  ],
+  "shapes": {
+    "image": {
+      "embedding_dim": 576,
+      "head_shape": [
+        6,
+        576
+      ],
+      "feature_dim": 576
+    },
+    "tabular_encoder": {
+      "input_dim": 33,
+      "embedding_dim": 64,
+      "head_shape": [
+        6,
+        64
+      ]
+    },
+    "preprocessor": {
+      "feature_count": 33,
+      "feature_names": [
+        "num__age",
+        "num__smoke",
+        "num__drink",
+        "num__pesticide",
+        "num__has_piped_water",
+        "num__has_sewage_system",
+        "num__skin_cancer_history",
+        "num__cancer_history",
+        "num__itch",
+        "num__grew",
+        "num__hurt",
+        "num__changed",
+        "num__bleed",
+        "num__elevation",
+        "num__diameter_1",
+        "num__diameter_2",
+        "num__fitz_pickerick",
+        "cat__gender_FEMALE",
+        "cat__gender_MALE",
+        "cat__region_ABDOMEN",
+        "cat__region_ARM",
+        "cat__region_BACK",
+        "cat__region_CHEST",
+        "cat__region_EAR",
+        "cat__region_FACE",
+        "cat__region_FOOT",
+        "cat__region_FOREARM",
+        "cat__region_HAND",
+        "cat__region_LIP",
+        "cat__region_NECK",
+        "cat__region_NOSE",
+        "cat__region_SCALP",
+        "cat__region_THIGH"
+      ]
+    },
+    "tabular_rf": {
+      "n_features_in": 33,
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n_estimators": 300
+    },
+    "fusion_image_tabular": {
+      "input_dim": 640,
+      "head_shape": [
+        6,
+        640
+      ],
+      "specs": [
+        [
+          "image",
+          576
+        ],
+        [
+          "tabular",
+          64
+        ]
+      ]
+    },
+    "legacy_text": {
+      "projection_shape": [
+        64,
+        498
+      ],
+      "vectorizer_vocabulary": 498,
+      "text_lr_coef_shape": [
+        6,
+        498
+      ]
+    }
+  },
+  "class_names": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SEK",
+    "SCC"
+  ],
+  "primary_architecture": "image+tabular fusion",
+  "text_role": "optional legacy research baseline"
+}

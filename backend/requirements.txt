@@ -1,0 +1,10 @@
+# Web API on top of the existing project environment (torch, torchvision, scikit-learn, pandas, pillow
+# are already required by the project; see ../requirements.txt).
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pandas>=2.0
+numpy
+pillow
+pydantic>=2
+pypdf>=4

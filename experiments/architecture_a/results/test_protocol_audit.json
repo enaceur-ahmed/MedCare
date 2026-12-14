@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-05T21:53:31.400196+00:00",
+  "freeze_id": "3fe16d45474e5784",
+  "frozen_at": "2026-12-05T21:53:23.715033+00:00",
+  "test_used_for_selection": false,
+  "validation_complete": true,
+  "protocol_hash_check_ok": true,
+  "test_limitation": "The project test split and the existing test_metrics.json were produced before this Architecture A work. Therefore the test split is not a fresh, never-before-observed holdout for this evaluation. No hyperparameter or model decision was selected using test results in this phase. The test results are reported descriptively as a replication check, not as independent evidence of superiority. Validation results are the primary basis for model comparison."
+}

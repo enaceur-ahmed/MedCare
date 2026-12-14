@@ -1,0 +1,208 @@
+{
+  "experiment_id": "F-IMGTAB-NEWHEAD",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "n_fits": 5,
+  "test_evaluated": false,
+  "per_seed": [
+    {
+      "seed": 42,
+      "run_id": "F-IMGTAB-NEWHEAD__seed42",
+      "accuracy": 0.7179161372299873,
+      "macro_f1": 0.6033156162689018,
+      "balanced_accuracy": 0.5774189228439398,
+      "nll": 1.3733421255152787,
+      "ece": 0.19086471314328335,
+      "recall": {
+        "ACK": 0.7906976744186046,
+        "BCC": 0.8075601374570447,
+        "MEL": 0.29411764705882354,
+        "NEV": 0.7710843373493976,
+        "SEK": 0.6164383561643836,
+        "SCC": 0.18461538461538463
+      },
+      "checkpoint": {
+        "path": "experiments/architecture_a/improvement_study/checkpoints/phase4/F_fusion/F-IMGTAB-NEWHEAD/seed_42/fusion_head.pt",
+        "file_sha256": "4c0c7ac542ea90f3d9280b1157728884a8c46c51344a4ae86c4f2a1f5ccd6a66",
+        "state_hash": "4ca049fb4df44eb08b01330c8c730f4d0babd99a705dc303a821ceb34f165b05"
+      }
+    },
+    {
+      "seed": 43,
+      "run_id": "F-IMGTAB-NEWHEAD__seed43",
+      "accuracy": 0.7166454891994918,
+      "macro_f1": 0.6024384834646921,
+      "balanced_accuracy": 0.5772124708873081,
+      "nll": 1.3010005441213888,
+      "ece": 0.1865605917255678,
+      "recall": {
+        "ACK": 0.810077519379845,
+        "BCC": 0.7869415807560137,
+        "MEL": 0.29411764705882354,
+        "NEV": 0.7710843373493976,
+        "SEK": 0.6164383561643836,
+        "SCC": 0.18461538461538463
+      },
+      "checkpoint": {
+        "path": "experiments/architecture_a/improvement_study/checkpoints/phase4/F_fusion/F-IMGTAB-NEWHEAD/seed_43/fusion_head.pt",
+        "file_sha256": "75b77659bac576c5872298709714d7b56b9025aa9dbe0eacf7cb4bc07002ebc0",
+        "state_hash": "44345291de2400ae258d2851c07a8775c646257dca599f517e4dce8541595949"
+      }
+    },
+    {
+      "seed": 44,
+      "run_id": "F-IMGTAB-NEWHEAD__seed44",
+      "accuracy": 0.7204574332909784,
+      "macro_f1": 0.6118379214081529,
+      "balanced_accuracy": 0.5846678760089308,
+      "nll": 1.323155742812751,
+      "ece": 0.18051998568109645,
+      "recall": {
+        "ACK": 0.8062015503875969,
+        "BCC": 0.8041237113402062,
+        "MEL": 0.35294117647058826,
+        "NEV": 0.7710843373493976,
+        "SEK": 0.589041095890411,
+        "SCC": 0.18461538461538463
+      },
+      "checkpoint": {
+        "path": "experiments/architecture_a/improvement_study/checkpoints/phase4/F_fusion/F-IMGTAB-NEWHEAD/seed_44/fusion_head.pt",
+        "file_sha256": "d9938aa4961025f553b13cc9def49cb52ef27b1f820c3ab30a2a97e3d6565079",
+        "state_hash": "b23a5ad537b410ec69ac2f9bcbca92ed5d74512d83b6d4d99032d5c5b1a012b8"
+      }
+    },
+    {
+      "seed": 45,
+      "run_id": "F-IMGTAB-NEWHEAD__seed45",
+      "accuracy": 0.7191867852604829,
+      "macro_f1": 0.6032202387230162,
+      "balanced_accuracy": 0.5749372115862049,
+      "nll": 1.3162220575033285,
+      "ece": 0.18038593886688603,
+      "recall": {
+        "ACK": 0.810077519379845,
+        "BCC": 0.8006872852233677,
+        "MEL": 0.29411764705882354,
+        "NEV": 0.7710843373493976,
+        "SEK": 0.589041095890411,
+        "SCC": 0.18461538461538463
+      },
+      "checkpoint": {
+        "path": "experiments/architecture_a/improvement_study/checkpoints/phase4/F_fusion/F-IMGTAB-NEWHEAD/seed_45/fusion_head.pt",
+        "file_sha256": "2a61f99e8892c8c1e094aa8a6d1be9ce5f4631a858b755f5e0420404044333e7",
+        "state_hash": "7c48f6595a8bf07d3bc0e7f52d5e3b2734370c04deec2bf09653973e2eee648a"
+      }
+    },
+    {
+      "seed": 46,
+      "run_id": "F-IMGTAB-NEWHEAD__seed46",
+      "accuracy": 0.7153748411689962,
+      "macro_f1": 0.5973813226329959,
+      "balanced_accuracy": 0.5725717152570061,
+      "nll": 1.3049518483352958,
+      "ece": 0.18310972665906844,
+      "recall": {
+        "ACK": 0.7906976744186046,
+        "BCC": 0.8075601374570447,
+        "MEL": 0.29411764705882354,
+        "NEV": 0.7710843373493976,
+        "SEK": 0.6027397260273972,
+        "SCC": 0.16923076923076924
+      },
+      "checkpoint": {
+        "path": "experiments/architecture_a/improvement_study/checkpoints/phase4/F_fusion/F-IMGTAB-NEWHEAD/seed_46/fusion_head.pt",
+        "file_sha256": "3a9aba1cb53dea2e2f0680299264be06cc1199d281d6694749d8d4147eda1a30",
+        "state_hash": "88acf1c1ea90152c09809fdf2f7ecac72cfe0f460edc50efe08454b628a3ce2a"
+      }
+    }
+  ],
+  "aggregate": {
+    "accuracy": {
+      "mean": 0.7179161372299874,
+      "sd": 0.0020090709403865264
+    },
+    "macro_f1": {
+      "mean": 0.6036387164995518,
+      "sd": 0.0051986059641241185
+    },
+    "balanced_accuracy": {
+      "mean": 0.5773616393166778,
+      "sd": 0.004533978648597372
+    },
+    "nll": {
+      "mean": 1.3237344636576087,
+      "sd": 0.029100296454045667
+    },
+    "ece": {
+      "mean": 0.18428819121518042,
+      "sd": 0.004450566531277502
+    }
+  },
+  "references_same_validation_features": {
+    "existing_fusion_head (models/fusion_image_tabular.pt)": {
+      "accuracy": 0.7153748411689962,
+      "macro_f1": 0.60010460236041,
+      "balanced_accuracy": 0.57465429297016,
+      "nll": 1.347343862028283,
+      "ece": 0.1862994470652552,
+      "recall": {
+        "ACK": 0.810077519379845,
+        "BCC": 0.7869415807560137,
+        "MEL": 0.29411764705882354,
+        "NEV": 0.7831325301204819,
+        "SEK": 0.589041095890411,
+        "SCC": 0.18461538461538463
+      }
+    },
+    "image_branch head only": {
+      "accuracy": 0.5946632782719187,
+      "macro_f1": 0.5047303492433903,
+      "balanced_accuracy": 0.4899158172031907,
+      "nll": 1.8306239973034155,
+      "ece": 0.2683059801111982,
+      "recall": {
+        "ACK": 0.7015503875968992,
+        "BCC": 0.5945017182130584,
+        "MEL": 0.17647058823529413,
+        "NEV": 0.6987951807228916,
+        "SEK": 0.3835616438356164,
+        "SCC": 0.38461538461538464
+      }
+    },
+    "tabular_encoder head only": {
+      "accuracy": 0.6797966963151207,
+      "macro_f1": 0.5906576710832369,
+      "balanced_accuracy": 0.5792635523082856,
+      "nll": 0.9106752684580988,
+      "ece": 0.08998088933983028,
+      "recall": {
+        "ACK": 0.7093023255813954,
+        "BCC": 0.7800687285223368,
+        "MEL": 0.47058823529411764,
+        "NEV": 0.7590361445783133,
+        "SEK": 0.6027397260273972,
+        "SCC": 0.15384615384615385
+      }
+    }
+  },
+  "input_sha256": {
+    "models/image_branch.pt": "28bac8dae2b85a5821c81fbf987bf95245efba85297950fd26a011e2c7f24aed",
+    "models/tabular_encoder.pt": "3317a43c24f635ee0844692d07617b8513a20b6ed92c9279601701c46071f18c",
+    "models/fusion_image_tabular.pt": "54362854bc2a00f5e30a4c8c113a954a749c2a78135c2a82becec5ad06a79116",
+    "experiments/architecture_a/artifacts/preprocessor.pkl": "e05dc6eff4668f9518826be89a2982a83921818ab855ef2d3574a6b0405be710"
+  },
+  "feature_sha256": {
+    "image_train": "3896271687e8e0b772094c1c623cdeb2a1be24c311886f2f570d3d678ce38b2c",
+    "image_val": "317332d83101b85d841dbd91d3e57f572a41f928974059ba55adb270e3bac540",
+    "tabular_train": "b1fcfbb4e9d9b73f3650d310419c35a732e3be57dd2aa4784ee8dc203d063343",
+    "tabular_val": "14496334c30c2398e5619a70839149d3259473f65d32622bdc34132d860aeb08"
+  },
+  "feature_extraction_seconds": 67.46628141403198,
+  "total_seconds": 85.20689797401428,
+  "validation_selection_note": "Validation (787 rows) is used for model/epoch selection in Phase 4; validation metrics are therefore optimistic and are NOT an independent final evaluation. The test split has been observed in earlier development and is not an untouched holdout; it is not used here."
+}

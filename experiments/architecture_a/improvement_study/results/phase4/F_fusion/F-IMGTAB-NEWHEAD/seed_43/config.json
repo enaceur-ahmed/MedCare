@@ -1,0 +1,55 @@
+{
+  "run_id": "F-IMGTAB-NEWHEAD__seed43",
+  "experiment_id": "F-IMGTAB-NEWHEAD",
+  "seed": 43,
+  "test_access": false,
+  "architecture": {
+    "image_dim": 576,
+    "tabular_dim": 64,
+    "fusion_input": 640,
+    "head": "Dropout(0.25) -> Linear(640, 6)",
+    "branches_frozen": true
+  },
+  "recipe": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "params": "fusion head only",
+    "batch_size": 8,
+    "epochs": 15,
+    "loss": "CrossEntropyLoss",
+    "dropout": 0.25,
+    "selection": "final epoch (no validation selection)",
+    "source": "src/train.py::train_fusion (seeded)"
+  },
+  "input_sha256": {
+    "models/image_branch.pt": "28bac8dae2b85a5821c81fbf987bf95245efba85297950fd26a011e2c7f24aed",
+    "models/tabular_encoder.pt": "3317a43c24f635ee0844692d07617b8513a20b6ed92c9279601701c46071f18c",
+    "models/fusion_image_tabular.pt": "54362854bc2a00f5e30a4c8c113a954a749c2a78135c2a82becec5ad06a79116",
+    "experiments/architecture_a/artifacts/preprocessor.pkl": "e05dc6eff4668f9518826be89a2982a83921818ab855ef2d3574a6b0405be710"
+  },
+  "feature_sha256": {
+    "image_train": "3896271687e8e0b772094c1c623cdeb2a1be24c311886f2f570d3d678ce38b2c",
+    "image_val": "317332d83101b85d841dbd91d3e57f572a41f928974059ba55adb270e3bac540",
+    "tabular_train": "b1fcfbb4e9d9b73f3650d310419c35a732e3be57dd2aa4784ee8dc203d063343",
+    "tabular_val": "14496334c30c2398e5619a70839149d3259473f65d32622bdc34132d860aeb08"
+  },
+  "train_indices_sha256": "8fd377076469d8df84fa5980fe11767a45954ac07d740bb3915f91ea47e29057",
+  "val_indices_sha256": "b5961bbf60fa873ca96415991061cd6b7adf74aea8f71c73ea315b0de1f90714",
+  "n_train": 758,
+  "n_val": 787,
+  "split_manifest_sha256": "e9023617343731c44551f85a862fb82f1111dc686b1de0162e4b93342436bf81",
+  "device": "cpu",
+  "torch_intra_op_threads": 4,
+  "environment": {
+    "python": "3.14.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "sklearn": "1.8.0",
+    "pandas": "3.0.2",
+    "torch_threads": 4,
+    "cuda_available": false
+  },
+  "validation_selection_note": "Validation (787 rows) is used for model/epoch selection in Phase 4; validation metrics are therefore optimistic and are NOT an independent final evaluation. The test split has been observed in earlier development and is not an untouched holdout; it is not used here."
+}

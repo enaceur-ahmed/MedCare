@@ -1,0 +1,409 @@
+{
+  "image_file_count": 2301,
+  "image_total_bytes": 7198930432,
+  "hashed_file_count": 2301,
+  "duplicate_group_count": 15,
+  "duplicate_file_count": 30,
+  "summary": {
+    "duplicate_group_count": 15,
+    "duplicate_file_count": 30,
+    "groups_same_patient": 15,
+    "groups_cross_patient": 0,
+    "groups_with_label_conflict": 12,
+    "groups_cross_split": 0,
+    "note": "Exact byte-level duplicates. All groups here are within one patient; no duplicate group crosses splits in the frozen split."
+  },
+  "groups": [
+    {
+      "sha256": "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50",
+      "count": 2,
+      "files": [
+        "PAT_691_1311_890.png",
+        "PAT_691_3994_791.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_691_1311_890.png",
+          "img_id": "PAT_691_1311_890.png",
+          "patient_id": "PAT_691",
+          "lesion_id": "1311",
+          "diagnostic": "BCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_691_3994_791.png",
+          "img_id": "PAT_691_3994_791.png",
+          "patient_id": "PAT_691",
+          "lesion_id": "3994",
+          "diagnostic": "ACK",
+          "biopsed": false
+        }
+      ]
+    },
+    {
+      "sha256": "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42",
+      "count": 2,
+      "files": [
+        "PAT_528_3072_615.png",
+        "PAT_528_993_589.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_528_3072_615.png",
+          "img_id": "PAT_528_3072_615.png",
+          "patient_id": "PAT_528",
+          "lesion_id": "3072",
+          "diagnostic": "ACK",
+          "biopsed": false
+        },
+        {
+          "file": "PAT_528_993_589.png",
+          "img_id": "PAT_528_993_589.png",
+          "patient_id": "PAT_528",
+          "lesion_id": "993",
+          "diagnostic": "ACK",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e",
+      "count": 2,
+      "files": [
+        "PAT_419_2767_323.png",
+        "PAT_419_833_148.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_419_2767_323.png",
+          "img_id": "PAT_419_2767_323.png",
+          "patient_id": "PAT_419",
+          "lesion_id": "2767",
+          "diagnostic": "ACK",
+          "biopsed": false
+        },
+        {
+          "file": "PAT_419_833_148.png",
+          "img_id": "PAT_419_833_148.png",
+          "patient_id": "PAT_419",
+          "lesion_id": "833",
+          "diagnostic": "SCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165",
+      "count": 2,
+      "files": [
+        "PAT_701_1321_156.png",
+        "PAT_701_4056_457.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_701_1321_156.png",
+          "img_id": "PAT_701_1321_156.png",
+          "patient_id": "PAT_701",
+          "lesion_id": "1321",
+          "diagnostic": "SEK",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_701_4056_457.png",
+          "img_id": "PAT_701_4056_457.png",
+          "patient_id": "PAT_701",
+          "lesion_id": "4056",
+          "diagnostic": "SEK",
+          "biopsed": false
+        }
+      ]
+    },
+    {
+      "sha256": "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc",
+      "count": 2,
+      "files": [
+        "PAT_691_1311_2.png",
+        "PAT_691_3994_671.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_691_1311_2.png",
+          "img_id": "PAT_691_1311_2.png",
+          "patient_id": "PAT_691",
+          "lesion_id": "1311",
+          "diagnostic": "BCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_691_3994_671.png",
+          "img_id": "PAT_691_3994_671.png",
+          "patient_id": "PAT_691",
+          "lesion_id": "3994",
+          "diagnostic": "ACK",
+          "biopsed": false
+        }
+      ]
+    },
+    {
+      "sha256": "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e",
+      "count": 2,
+      "files": [
+        "PAT_570_1084_637.png",
+        "PAT_570_1085_344.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_570_1084_637.png",
+          "img_id": "PAT_570_1084_637.png",
+          "patient_id": "PAT_570",
+          "lesion_id": "1084",
+          "diagnostic": "SCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_570_1085_344.png",
+          "img_id": "PAT_570_1085_344.png",
+          "patient_id": "PAT_570",
+          "lesion_id": "1085",
+          "diagnostic": "BCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0",
+      "count": 2,
+      "files": [
+        "PAT_311_666_191.png",
+        "PAT_311_667_416.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_311_666_191.png",
+          "img_id": "PAT_311_666_191.png",
+          "patient_id": "PAT_311",
+          "lesion_id": "666",
+          "diagnostic": "SCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_311_667_416.png",
+          "img_id": "PAT_311_667_416.png",
+          "patient_id": "PAT_311",
+          "lesion_id": "667",
+          "diagnostic": "BCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038",
+      "count": 2,
+      "files": [
+        "PAT_202_307_424.png",
+        "PAT_202_308_721.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_202_307_424.png",
+          "img_id": "PAT_202_307_424.png",
+          "patient_id": "PAT_202",
+          "lesion_id": "307",
+          "diagnostic": "BCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_202_308_721.png",
+          "img_id": "PAT_202_308_721.png",
+          "patient_id": "PAT_202",
+          "lesion_id": "308",
+          "diagnostic": "ACK",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0",
+      "count": 2,
+      "files": [
+        "PAT_38_1002_34.png",
+        "PAT_38_1003_68.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_38_1002_34.png",
+          "img_id": "PAT_38_1002_34.png",
+          "patient_id": "PAT_38",
+          "lesion_id": "1002",
+          "diagnostic": "BCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_38_1003_68.png",
+          "img_id": "PAT_38_1003_68.png",
+          "patient_id": "PAT_38",
+          "lesion_id": "1003",
+          "diagnostic": "ACK",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2",
+      "count": 2,
+      "files": [
+        "PAT_759_1433_914.png",
+        "PAT_759_1538_566.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_759_1433_914.png",
+          "img_id": "PAT_759_1433_914.png",
+          "patient_id": "PAT_759",
+          "lesion_id": "1433",
+          "diagnostic": "NEV",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_759_1538_566.png",
+          "img_id": "PAT_759_1538_566.png",
+          "patient_id": "PAT_759",
+          "lesion_id": "1538",
+          "diagnostic": "BCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50",
+      "count": 2,
+      "files": [
+        "PAT_38_1002_668.png",
+        "PAT_38_1003_226.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_38_1002_668.png",
+          "img_id": "PAT_38_1002_668.png",
+          "patient_id": "PAT_38",
+          "lesion_id": "1002",
+          "diagnostic": "BCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_38_1003_226.png",
+          "img_id": "PAT_38_1003_226.png",
+          "patient_id": "PAT_38",
+          "lesion_id": "1003",
+          "diagnostic": "ACK",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9",
+      "count": 2,
+      "files": [
+        "PAT_834_1572_430.png",
+        "PAT_834_1574_276.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_834_1572_430.png",
+          "img_id": "PAT_834_1572_430.png",
+          "patient_id": "PAT_834",
+          "lesion_id": "1572",
+          "diagnostic": "SCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_834_1574_276.png",
+          "img_id": "PAT_834_1574_276.png",
+          "patient_id": "PAT_834",
+          "lesion_id": "1574",
+          "diagnostic": "SCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4",
+      "count": 2,
+      "files": [
+        "PAT_302_650_477.png",
+        "PAT_302_651_529.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_302_650_477.png",
+          "img_id": "PAT_302_650_477.png",
+          "patient_id": "PAT_302",
+          "lesion_id": "650",
+          "diagnostic": "SCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_302_651_529.png",
+          "img_id": "PAT_302_651_529.png",
+          "patient_id": "PAT_302",
+          "lesion_id": "651",
+          "diagnostic": "BCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742",
+      "count": 2,
+      "files": [
+        "PAT_570_1084_939.png",
+        "PAT_570_1085_429.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_570_1084_939.png",
+          "img_id": "PAT_570_1084_939.png",
+          "patient_id": "PAT_570",
+          "lesion_id": "1084",
+          "diagnostic": "SCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_570_1085_429.png",
+          "img_id": "PAT_570_1085_429.png",
+          "patient_id": "PAT_570",
+          "lesion_id": "1085",
+          "diagnostic": "BCC",
+          "biopsed": true
+        }
+      ]
+    },
+    {
+      "sha256": "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2",
+      "count": 2,
+      "files": [
+        "PAT_56_86_479.png",
+        "PAT_56_88_274.png"
+      ],
+      "members": [
+        {
+          "file": "PAT_56_86_479.png",
+          "img_id": "PAT_56_86_479.png",
+          "patient_id": "PAT_56",
+          "lesion_id": "86",
+          "diagnostic": "SCC",
+          "biopsed": true
+        },
+        {
+          "file": "PAT_56_88_274.png",
+          "img_id": "PAT_56_88_274.png",
+          "patient_id": "PAT_56",
+          "lesion_id": "88",
+          "diagnostic": "BCC",
+          "biopsed": true
+        }
+      ]
+    }
+  ],
+  "note": "Exact byte-level duplicate detection via SHA-256. Images were read only; no files copied or changed."
+}

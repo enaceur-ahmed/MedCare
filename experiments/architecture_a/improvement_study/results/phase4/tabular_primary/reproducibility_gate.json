@@ -1,0 +1,56 @@
+[
+  {
+    "model": "A-TAB-RF",
+    "seed": 42,
+    "predictions_identical": true,
+    "max_abs_prob_diff": 0.0,
+    "macro_f1_equal": true,
+    "balanced_accuracy_equal": true,
+    "passed": true
+  },
+  {
+    "model": "A-TAB-RF",
+    "seed": 43,
+    "predictions_identical": true,
+    "max_abs_prob_diff": 0.0,
+    "macro_f1_equal": true,
+    "balanced_accuracy_equal": true,
+    "passed": true
+  },
+  {
+    "model": "A-TAB-RF",
+    "seed": 44,
+    "predictions_identical": true,
+    "max_abs_prob_diff": 0.0,
+    "macro_f1_equal": true,
+    "balanced_accuracy_equal": true,
+    "passed": true
+  },
+  {
+    "model": "A-TAB-MLP",
+    "seed": 42,
+    "predictions_identical": true,
+    "max_abs_prob_diff": 0.0,
+    "macro_f1_equal": true,
+    "balanced_accuracy_equal": true,
+    "passed": true
+  },
+  {
+    "model": "A-TAB-MLP",
+    "seed": 43,
+    "predictions_identical": true,
+    "max_abs_prob_diff": 0.0,
+    "macro_f1_equal": true,
+    "balanced_accuracy_equal": true,
+    "passed": true
+  },
+  {
+    "model": "A-TAB-MLP",
+    "seed": 44,
+    "predictions_identical": true,
+    "max_abs_prob_diff": 0.0,
+    "macro_f1_equal": true,
+    "balanced_accuracy_equal": true,
+    "passed": true
+  }
+]

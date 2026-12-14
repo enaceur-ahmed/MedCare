@@ -1,0 +1,139 @@
+{
+  "created_at": "2026-12-05T21:49:07.015139+00:00",
+  "purpose": "Freeze hashes and a copy of the pre-Architecture-A project state.",
+  "snapshot_dir": "experiments\\architecture_a\\legacy_snapshot",
+  "snapshot_models": "experiments\\architecture_a\\legacy_snapshot\\models",
+  "snapshot_results": "experiments\\architecture_a\\legacy_snapshot\\results",
+  "files": {
+    "src\\__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "src\\app_smoke.py": {
+      "sha256": "c731f4a28d71a2ceba680985c8146021d62f0b4237f875a1cb539348e202c3de",
+      "size": 2394
+    },
+    "src\\compare.py": {
+      "sha256": "930f0b80c4758307432834dc5a95db81b41289d6d78889a492950b908b1c64a1",
+      "size": 2061
+    },
+    "src\\config.py": {
+      "sha256": "fd8870aca510f3a7a25b7ac7c0fb55a584ad6848c6bcbf16455d671fb515930d",
+      "size": 1962
+    },
+    "src\\data.py": {
+      "sha256": "28ae1a363f0454aa7c71aa4c7acfec2f1a3683606db67326fe85679cc35a9803",
+      "size": 10038
+    },
+    "src\\evaluate_test.py": {
+      "sha256": "0ec3cadcd8e7e53b6252b84877b8a7c927c89b614380966c2cdecf1ebeae7b44",
+      "size": 5283
+    },
+    "src\\models.py": {
+      "sha256": "b088a904e7aecdae925ab1c0b1e6744c7fa3d2382bceae4b11c297ba69768de3",
+      "size": 3633
+    },
+    "src\\sample_inference.py": {
+      "sha256": "90cfa481e123d598c4827dad9c3ffd9b83d701aaabbf7a53c2e8c61d2cc9e64b",
+      "size": 6720
+    },
+    "src\\train.py": {
+      "sha256": "1d3af51a1d10973e514e35b47a385b4e5aff22f51022b7b5319e38ef64a72b0d",
+      "size": 15921
+    },
+    "src\\validate.py": {
+      "sha256": "88ed4a9ac292d4a5d03f5dba3bb3bbfecb535fb6869507133c4d5189e9a95e1a",
+      "size": 8010
+    },
+    "streamlit_app.py": {
+      "sha256": "1a795adff540f33dd37bfb44c399b5aad2d6768846be3b07d91a84378990da4b",
+      "size": 15929
+    },
+    "README.md": {
+      "sha256": "2648b97741091f745be587f20ccc72d8c91aa46cc51aeec6cfe1a9ead1f55579",
+      "size": 8724
+    },
+    "requirements.txt": {
+      "sha256": "4b2bcdd72a99f8705aa4b79caafd017ebea64c7c9737d1035bcd4c3852fd5e73",
+      "size": 212
+    },
+    "metadata.csv": {
+      "sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+      "size": 316209
+    },
+    "models\\fusion_image_tabular.pt": {
+      "sha256": "54362854bc2a00f5e30a4c8c113a954a749c2a78135c2a82becec5ad06a79116",
+      "size": 17485
+    },
+    "models\\fusion_image_tabular_text.pt": {
+      "sha256": "9295101d676d84218c84908f2fc02de978c2afbbadd63afaeeedd8e593bc1d4a",
+      "size": 19125
+    },
+    "models\\fusion_image_text.pt": {
+      "sha256": "017fa6862afc832b4ffc15140366ccc92548c8b08eab70f06cc7758432fe4e78",
+      "size": 17461
+    },
+    "models\\fusion_tabular_text.pt": {
+      "sha256": "b49bd7953ebdc9403412a64519aa59afad621a87b117180a94d72c718c7cb827",
+      "size": 5189
+    },
+    "models\\image_branch.pt": {
+      "sha256": "28bac8dae2b85a5821c81fbf987bf95245efba85297950fd26a011e2c7f24aed",
+      "size": 10321663
+    },
+    "models\\tabular_encoder.pt": {
+      "sha256": "3317a43c24f635ee0844692d07617b8513a20b6ed92c9279601701c46071f18c",
+      "size": 17525
+    },
+    "models\\tabular_rf.pkl": {
+      "sha256": "1fb939344963ec047b9fd68651266ac5e644fcb4c9b2e8bdd07a8e98c3b2ec0b",
+      "size": 14220645
+    },
+    "models\\text_encoder.pt": {
+      "sha256": "afe9925b2f7293e3d6ec3ee914644e0919f534dab6555ab5adfa395a6c65a54f",
+      "size": 131791
+    },
+    "models\\text_lr.pkl": {
+      "sha256": "96f13924dda4561abe4f1dd2228586c39168fb45423a93492250db9f4aa6c713",
+      "size": 24712
+    },
+    "models\\text_vectorizer.pkl": {
+      "sha256": "e5a5d28fbca8d00a1c5a2af5dc7dd0a7c8988a9d7da68b394e02e74df2d25689",
+      "size": 19986
+    },
+    "results\\comparison.csv": {
+      "sha256": "c80bf4ed93cf48fbcc9abd814ec8c1189392c62a984f2573e7ae8ebe2dd399d4",
+      "size": 568
+    },
+    "results\\metrics.json": {
+      "sha256": "3cef4ca3ad44182cb5ea66fe76936a1356310d7fc3ebf649cfd92d8285d99700",
+      "size": 17297
+    },
+    "results\\run_info.json": {
+      "sha256": "1804171d1b55f0cb07e72945c94898b8582ab0814e72bf0e691629541d205ef4",
+      "size": 382
+    },
+    "results\\sample_fusion_combos.csv": {
+      "sha256": "d362d5594cc85c5b7fe50ec373d869451aa2185f03350d2cd4a2c735780b5385",
+      "size": 2397
+    },
+    "results\\sample_predictions.csv": {
+      "sha256": "7348481a29b87d33dc519276721b702e7e66d99170588204ac3591db4abb4fc3",
+      "size": 662
+    },
+    "results\\test_metrics.json": {
+      "sha256": "2c9cee7b5b0144553d9e273ecb462d8337cc5a2635945fbb835361f82f7f7ff6",
+      "size": 16801
+    },
+    "results\\ui_comparison.png": {
+      "sha256": "5ad2c4d0982cb2405b050cabdcb18ff160198c7e3c91b7dad4651f0079666516",
+      "size": 127450
+    }
+  },
+  "dataset": {
+    "image_root": "images",
+    "image_file_count": 2301,
+    "image_total_bytes": 7198930432,
+    "note": "Images were not modified; they are intentionally not copied or rehashed in full."
+  }
+}

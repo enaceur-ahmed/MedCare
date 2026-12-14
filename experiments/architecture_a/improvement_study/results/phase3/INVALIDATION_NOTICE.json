@@ -1,0 +1,12 @@
+{
+  "invalidated_at": "2026-12-06T20:23:57.653738+00:00",
+  "reason": "Feature-order mismatch in custom preprocessing builder (P1-P4). P0 used original src.data.tabular_matrix order; P1-P4 used reordered numeric columns (age,diameter_1,diameter_2,...,fitspatrick) instead of original order (age,smoke,...,elevation,diameter_1,diameter_2,fitz_pickerick). This breaks controlled comparison. P0 seed42 RF matched gate but P1-P4 runs are invalid for comparison.",
+  "affected_cells": [
+    "P3-FULL-P1",
+    "P3-FULL-P2",
+    "P3-FULL-P3",
+    "P3-CC-P4"
+  ],
+  "p0_cell_valid": true,
+  "action": "Stopped per integrity/feature-order mismatch rule. Awaiting approval to rerun corrected matrix."
+}

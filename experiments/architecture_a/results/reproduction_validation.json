@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-05T21:51:01.162685+00:00",
+  "split": "validation",
+  "root_file": "results\\metrics.json",
+  "tolerance": 1e-09,
+  "ok": true,
+  "comparisons": {
+    "A-IMG": {
+      "root_experiment": "image",
+      "root_accuracy": 0.5946632782719187,
+      "current_accuracy": 0.5946632782719187,
+      "accuracy_abs_delta": 0.0,
+      "root_macro_f1": 0.5047303492433903,
+      "current_macro_f1": 0.5047303492433903,
+      "macro_f1_abs_delta": 0.0,
+      "match": true
+    },
+    "A-TAB-RF": {
+      "root_experiment": "tabular",
+      "root_accuracy": 0.7115628970775095,
+      "current_accuracy": 0.7115628970775095,
+      "accuracy_abs_delta": 0.0,
+      "root_macro_f1": 0.5764312437151998,
+      "current_macro_f1": 0.5764312437151998,
+      "macro_f1_abs_delta": 0.0,
+      "match": true
+    },
+    "A-FUSION": {
+      "root_experiment": "image+tabular",
+      "root_accuracy": 0.7153748411689962,
+      "current_accuracy": 0.7153748411689962,
+      "accuracy_abs_delta": 0.0,
+      "root_macro_f1": 0.60010460236041,
+      "current_macro_f1": 0.60010460236041,
+      "macro_f1_abs_delta": 0.0,
+      "match": true
+    }
+  },
+  "note": "A-TAB-NN was never reported in the original seven experiments, so it has no root-metric reproduction target."
+}
